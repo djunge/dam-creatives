@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data & More — The Human</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700;8..60,800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#1a1a2e;--warm:#f9f6f2;--cream:#fefcf9;--orange:#ff6e00;
+  --soft:#8c8c9a;--border:#e8e4de;--green:#2d7a4f;--white:#fff;
+  --blush:#fff5ee;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;color:var(--ink);background:var(--cream);line-height:1.7;overflow-x:hidden}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:18px 48px;background:rgba(254,252,249,.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Source Serif 4',serif;font-weight:700;font-size:21px}.nav-logo span{color:var(--orange)}
+.nav-links{display:flex;gap:32px;list-style:none;align-items:center}
+.nav-links a{text-decoration:none;color:var(--ink);font-size:14px;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--orange)}
+.nav-cta{background:var(--orange)!important;color:var(--white)!important;padding:10px 24px;border-radius:8px;font-weight:600!important}
+
+/* HERO — warm, open, human */
+.hero{min-height:100vh;display:flex;align-items:center;padding:120px 48px 80px;max-width:1200px;margin:0 auto;gap:80px}
+.hero-text{flex:1;max-width:560px}
+.hero-text .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:2px;color:var(--orange);margin-bottom:20px;font-weight:500}
+.hero-text h1{font-family:'Source Serif 4',serif;font-size:52px;font-weight:800;line-height:1.12;letter-spacing:-1.5px;margin-bottom:24px}
+.hero-text h1 em{font-style:normal;color:var(--orange)}
+.hero-text .lead{font-size:18px;color:var(--soft);line-height:1.7;margin-bottom:32px}
+.btn-warm{display:inline-block;background:var(--orange);color:var(--white);padding:15px 36px;border-radius:10px;text-decoration:none;font-weight:700;font-size:15px;transition:transform .2s,box-shadow .2s}
+.btn-warm:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(255,110,0,.25)}
+
+/* HERO VIDEO */
+.hero-visual{flex:1;max-width:520px}
+.video-frame{background:var(--warm);border-radius:16px;overflow:hidden;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);position:relative;cursor:pointer;transition:box-shadow .3s}
+.video-frame:hover{box-shadow:0 12px 48px rgba(26,26,46,.08)}
+.video-play{width:72px;height:72px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center;color:var(--white);font-size:28px;box-shadow:0 4px 20px rgba(255,110,0,.3)}
+.video-label{position:absolute;bottom:16px;left:16px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--soft);background:rgba(254,252,249,.9);padding:4px 12px;border-radius:4px}
+
+/* NOTIFICATION — the emotional peak */
+.notif-section{padding:100px 48px;max-width:900px;margin:0 auto;text-align:center}
+.notif-section .section-label{font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:3px;color:var(--orange);margin-bottom:16px}
+.notif-section h2{font-family:'Source Serif 4',serif;font-size:38px;font-weight:700;line-height:1.2;margin-bottom:24px;max-width:600px;margin-left:auto;margin-right:auto}
+.notif-section>p{font-size:17px;color:var(--soft);max-width:520px;margin:0 auto 48px;line-height:1.7}
+
+.notification{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:40px 48px;max-width:600px;margin:0 auto;text-align:left;box-shadow:0 4px 32px rgba(26,26,46,.04);position:relative}
+.notification::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--orange);border-radius:16px 16px 0 0}
+.notif-header{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.notif-avatar{width:40px;height:40px;border-radius:50%;background:var(--blush);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:var(--orange)}
+.notif-from-info{font-size:14px;font-weight:600}.notif-from-info span{font-weight:400;color:var(--soft)}
+.notification .body{font-size:16px;line-height:1.8;margin-bottom:24px}
+.notification .body strong{color:var(--ink)}
+.notif-actions{display:flex;gap:12px}
+.notif-btn{padding:10px 24px;border-radius:8px;font-size:14px;font-weight:600;border:none;cursor:pointer}
+.notif-btn.primary{background:var(--green);color:var(--white)}
+.notif-btn.secondary{background:var(--warm);color:var(--ink);border:1px solid var(--border)}
+.notif-footnote{margin-top:20px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--soft);text-align:center}
+
+/* SECTION */
+section{padding:100px 48px;max-width:1200px;margin:0 auto}
+.section-label{font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:3px;color:var(--orange);margin-bottom:16px}
+.section-title{font-family:'Source Serif 4',serif;font-size:38px;font-weight:700;line-height:1.2;margin-bottom:20px;max-width:560px}
+.section-body{font-size:17px;color:var(--soft);max-width:520px;margin-bottom:48px;line-height:1.7}
+
+/* ROLE CARDS */
+.role-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.role-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:36px 28px;transition:transform .3s,box-shadow .3s}
+.role-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(26,26,46,.06)}
+.role-emoji{font-size:32px;margin-bottom:16px}
+.role-card h4{font-size:17px;font-weight:700;margin-bottom:8px}
+.role-card .role-concern{font-size:13px;color:var(--orange);font-weight:600;margin-bottom:12px}
+.role-card p{font-size:14px;color:var(--soft);line-height:1.6}
+
+/* METHODOLOGY — warm cards */
+.method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.method-card{border-radius:14px;padding:40px 32px;transition:transform .3s}
+.method-card:hover{transform:translateY(-3px)}
+.method-card:nth-child(1){background:#eef4ff;border:1px solid #d4e2f7}.method-card:nth-child(1) .step-label{color:#3b82f6}
+.method-card:nth-child(2){background:var(--blush);border:1px solid #f5dcc8}.method-card:nth-child(2) .step-label{color:var(--orange)}
+.method-card:nth-child(3){background:#e8f7ee;border:1px solid #c4e5d0}.method-card:nth-child(3) .step-label{color:var(--green)}
+.method-card .step-label{font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:2px;font-weight:600;margin-bottom:16px}
+.method-card h3{font-family:'Source Serif 4',serif;font-size:22px;font-weight:700;margin-bottom:12px}
+.method-card p{font-size:14px;color:var(--soft);line-height:1.7}
+
+/* VIDEO SECTION */
+.video-section{background:var(--warm);padding:100px 48px;text-align:center}
+.video-inner{max-width:800px;margin:0 auto}
+.video-embed{background:var(--white);border-radius:16px;overflow:hidden;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);margin-top:40px;position:relative;cursor:pointer}
+.video-embed .video-play{width:80px;height:80px;font-size:32px}
+.video-embed .video-title{position:absolute;bottom:20px;left:20px;font-family:'Source Serif 4',serif;font-size:18px;font-weight:700;color:var(--ink);background:rgba(255,255,255,.9);padding:8px 16px;border-radius:8px}
+
+/* PROOF */
+.proof-strip{background:var(--ink);color:var(--white);padding:64px 48px}
+.proof-inner{max-width:1200px;margin:0 auto;display:flex;justify-content:center;gap:64px;flex-wrap:wrap;text-align:center}
+.proof-item .num{font-family:'Source Serif 4',serif;font-size:40px;font-weight:700}.proof-item .num span{color:var(--orange)}
+.proof-item .label{font-size:13px;color:#8b8d98;margin-top:4px}
+
+/* LOGOS */
+.logos-section{text-align:center;padding:80px 48px}
+.logos-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:20px 40px;margin-top:32px}
+.logo-name{font-size:14px;font-weight:600;color:#ccc;transition:color .3s}.logo-name:hover{color:var(--ink)}
+
+/* ABOUT — founders with personality */
+.about-section{padding:100px 48px}
+.about-inner{max-width:900px;margin:0 auto}
+.belief-block{font-family:'Source Serif 4',serif;font-size:24px;line-height:1.6;border-left:4px solid var(--orange);padding-left:28px;margin:40px 0;max-width:600px;color:var(--ink)}
+.founders-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:48px}
+.founder{text-align:center}
+.founder-pic{width:80px;height:80px;border-radius:50%;background:var(--blush);margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-family:'Source Serif 4',serif;font-size:22px;font-weight:700;color:var(--orange)}
+.founder h4{font-size:15px;font-weight:700;margin-bottom:4px}
+.founder p{font-size:13px;color:var(--soft)}
+.locations{display:flex;gap:24px;justify-content:center;margin-top:40px}
+.loc{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--soft);text-transform:uppercase;letter-spacing:1.5px}
+
+/* CTA */
+.final-cta{text-align:center;padding:120px 48px;background:var(--white);border-top:1px solid var(--border)}
+.final-cta h2{font-family:'Source Serif 4',serif;font-size:42px;font-weight:700;margin-bottom:16px}
+.final-cta p{font-size:17px;color:var(--soft);margin-bottom:36px;max-width:460px;margin-left:auto;margin-right:auto}
+
+footer{padding:40px 48px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--soft);border-top:1px solid var(--border)}
+footer a{color:var(--soft);text-decoration:none}footer a:hover{color:var(--orange)}
+.footer-links{display:flex;gap:24px}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s,transform .7s}.reveal.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo">Data<span>&</span>More</div>
+  <ul class="nav-links">
+    <li><a href="#method">How it works</a></li>
+    <li><a href="#roles">Who it's for</a></li>
+    <li><a href="#proof">Customers</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#cta" class="nav-cta">Get a review</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-text">
+    <div class="eyebrow">Verified by humans. Since 2018.</div>
+    <h1>A human confirmed it. <em>That's why it holds up.</em></h1>
+    <p class="lead">We find personal data in email, SharePoint, OneDrive, and file shares — then the data owner verifies every deletion. Not the system. Not a policy. A person.</p>
+    <a href="#method" class="btn-warm">See how verification works</a>
+  </div>
+  <div class="hero-visual">
+    <div class="video-frame" style="padding:0;aspect-ratio:16/10;">
+      <iframe src="https://share.synthesia.io/embeds/videos/de0e24d6-af22-4d7d-a7f3-2b4599de53d7" title="Privacy Platform Overview" style="width:100%;height:100%;border:none;border-radius:16px;" allowfullscreen></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- THE NOTIFICATION — emotional peak -->
+<div class="notif-section reveal">
+  <div class="section-label">The verification moment</div>
+  <h2>This is the step that makes every deletion defensible.</h2>
+  <p>350,000 data owners receive notifications like this. They review. They confirm. The data goes. The proof stays.</p>
+
+  <div class="notification">
+    <div class="notif-header">
+      <div class="notif-avatar">D&M</div>
+      <div class="notif-from-info">Data & More Privacy Platform <span>&middot; just now</span></div>
+    </div>
+    <div class="body">
+      Hi Maria — we found <strong>847 documents</strong> with personal data in your marketing archive. <strong>612</strong> have no documented business purpose and may contain data that GDPR requires you to delete.<br><br>
+      Would you like to review them? You can keep what still has a purpose and approve deletion of the rest. Everything is logged for your audit trail.
+    </div>
+    <div class="notif-actions">
+      <button class="notif-btn primary">Review my data</button>
+      <button class="notif-btn secondary">Remind me later</button>
+    </div>
+    <div class="notif-footnote">Every deletion verified. Every verification logged. Audit ref: DM-2026-03-00847291</div>
+  </div>
+</div>
+
+<!-- METHODOLOGY -->
+<section id="method" class="reveal">
+  <div class="section-label">The Method</div>
+  <div class="section-title">Classify. Verify. Minimize.</div>
+  <div class="section-body">Three steps. The middle one is where we're different from everyone else.</div>
+  <div class="method-grid">
+    <div class="method-card">
+      <div class="step-label">01 — Classify</div>
+      <h3>Find it.</h3>
+      <p>Automated scanning across email, SharePoint, OneDrive, Teams, and file shares. 28 languages. Taxonomies, NLP, RegEx, OCR, face recognition. Sub-1% false positive rate.</p>
+    </div>
+    <div class="method-card">
+      <div class="step-label">02 — Verify</div>
+      <h3>Ask the owner.</h3>
+      <p>The data owner reviews and confirms. They know if that 2019 contract still matters. The system doesn't. That's why we ask — and that's why the deletion holds up in audits.</p>
+    </div>
+    <div class="method-card">
+      <div class="step-label">03 — Minimize</div>
+      <h3>Delete it. Prove it.</h3>
+      <p>Confirmed data is deleted. Not archived. Not quarantined. Gone. Audit-ready reporting with sensitivity labels for Purview integration and Copilot privacy protection.</p>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO SECTION -->
+<div class="video-section reveal">
+  <div class="video-inner">
+    <div class="section-label">See it in action</div>
+    <h2 style="font-family:'Source Serif 4',serif;font-size:32px;font-weight:700;margin-bottom:8px;">The verified deletion workflow</h2>
+    <p style="font-size:16px;color:var(--soft);max-width:480px;margin:0 auto;">From first scan to final deletion — watch how Data & More protects the people behind the data.</p>
+    <div class="video-embed" style="padding:0;aspect-ratio:16/9;">
+      <iframe src="https://share.synthesia.io/embeds/videos/6f7d8b65-1ffd-4789-b64b-7196065978d9" title="Data Minimization Manager" style="width:100%;height:100%;border:none;border-radius:12px;" allowfullscreen></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- ROLES -->
+<section id="roles" class="reveal">
+  <div class="section-label">Built for every seat at the table</div>
+  <div class="section-title">One platform. Six perspectives.</div>
+  <div class="section-body">From the boardroom to the data owner's inbox.</div>
+  <div class="role-grid">
+    <div class="role-card"><div class="role-emoji">&#128187;</div><h4>CTO</h4><div class="role-concern">AI readiness & data architecture</div><p>Reduce unstructured data risk before AI systems expose it. Sits on top of Microsoft — doesn't replace it.</p></div>
+    <div class="role-card"><div class="role-emoji">&#128274;</div><h4>CISO</h4><div class="role-concern">Breach prevention & blast radius</div><p>Shrink what attackers — and Copilot — can find. Verified deletion measurably reduces your exposure surface.</p></div>
+    <div class="role-card"><div class="role-emoji">&#128188;</div><h4>CIO</h4><div class="role-concern">M365 integration & operations</div><p>Purview add-on, Copilot Privacy Protection, no extra agents. Plugs into what you already own.</p></div>
+    <div class="role-card"><div class="role-emoji">&#9878;</div><h4>DPO</h4><div class="role-concern">GDPR accountability & DSARs</div><p>Data Subject Manager with real-time "Subjects at Risk" metrics. Defensible compliance posture you can prove.</p></div>
+    <div class="role-card"><div class="role-emoji">&#128176;</div><h4>CFO</h4><div class="role-concern">Financial exposure & fines</div><p>Minimization lowers contingent liabilities. Predictable compliance costs. Quantified risk reduction reporting.</p></div>
+    <div class="role-card"><div class="role-emoji">&#128100;</div><h4>Data Owner</h4><div class="role-concern">Personal accountability</div><p>Clear notifications. Simple review workflow. You confirm what goes and what stays. The technology handles the rest.</p></div>
+  </div>
+</section>
+
+<!-- PROOF -->
+<div class="proof-strip reveal" id="proof">
+  <div class="proof-inner">
+    <div class="proof-item"><div class="num">7<span>B</span></div><div class="label">Datasets monitored</div></div>
+    <div class="proof-item"><div class="num">350<span>K</span></div><div class="label">Data owners verifying</div></div>
+    <div class="proof-item"><div class="num">200<span>+</span></div><div class="label">Organizations</div></div>
+    <div class="proof-item"><div class="num">28</div><div class="label">Languages</div></div>
+    <div class="proof-item"><div class="num">&lt;1<span>%</span></div><div class="label">False positive rate</div></div>
+  </div>
+</div>
+
+<!-- LOGOS -->
+<div class="logos-section reveal">
+  <div class="section-label">Trusted by</div>
+  <div class="logos-grid">
+    <span class="logo-name">DSB</span><span class="logo-name">Vestas</span><span class="logo-name">Carlsberg Foundation</span><span class="logo-name">Louis Poulsen</span><span class="logo-name">BDO</span><span class="logo-name">Nationalmuseet</span><span class="logo-name">GF Forsikring</span><span class="logo-name">Grant Thornton</span><span class="logo-name">Sampension</span><span class="logo-name">Vejdirektoratet</span><span class="logo-name">KommuneKredit</span><span class="logo-name">Dansk Erhverv</span><span class="logo-name">Nuuday</span><span class="logo-name">Per Aarsleff</span><span class="logo-name">Wonderful Copenhagen</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="about-section reveal" id="about">
+  <div class="about-inner">
+    <div class="section-label">About</div>
+    <div class="section-title">The people behind the deletion.</div>
+    <div class="belief-block">"Personal data belongs to the individual, not the organization. Companies are caretakers. Caretaking means deleting what doesn't have a purpose."</div>
+    <div class="founders-grid">
+      <div class="founder"><div class="founder-pic">DJ</div><h4>David Junge</h4><p>Product & Security</p></div>
+      <div class="founder"><div class="founder-pic">LT</div><h4>Lars Taxgaard</h4><p>Denmark & Finance</p></div>
+      <div class="founder"><div class="founder-pic">AS</div><h4>Andreas Str&oslash;bek</h4><p>Nordic & Partnerships</p></div>
+      <div class="founder"><div class="founder-pic">DT</div><h4>Dan Thomsen</h4><p>DACH, US & Canada</p></div>
+    </div>
+    <div class="locations">
+      <span class="loc">Copenhagen</span><span class="loc">Calgary</span><span class="loc">D&uuml;sseldorf</span><span class="loc">Stockholm</span><span class="loc">Zagreb</span>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<!-- VIDEOS FROM DATAANDMORE.COM -->
+<style>
+.dm-videos{padding:80px 48px;max-width:1200px;margin:0 auto}
+.dm-videos .vid-label{font-family:monospace;font-size:11px;text-transform:uppercase;letter-spacing:3px;color:#ff6e00;margin-bottom:16px;font-weight:600}
+.dm-videos h2{font-size:32px;font-weight:700;margin-bottom:8px;letter-spacing:-1px}
+.dm-videos .vid-sub{font-size:16px;color:#888;margin-bottom:40px}
+.vid-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.vid-card{border-radius:12px;overflow:hidden;border:1px solid rgba(128,128,128,.15);transition:transform .3s,box-shadow .3s}
+.vid-card:hover{transform:translateY(-3px);box-shadow:0 8px 32px rgba(0,0,0,.08)}
+.vid-card .vid-wrap{position:relative;padding-bottom:56.25%;height:0;overflow:hidden}
+.vid-card .vid-wrap iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none}
+.vid-card .vid-title{padding:14px 18px;font-size:14px;font-weight:600}
+@media(max-width:768px){.vid-grid{grid-template-columns:1fr}}
+</style>
+<div class="dm-videos reveal">
+<div class="vid-label">Platform videos</div>
+<h2>See Data &amp; More in action.</h2>
+<p class="vid-sub">Product walkthroughs from the live platform.</p>
+<div class="vid-grid">
+<div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/de0e24d6-af22-4d7d-a7f3-2b4599de53d7" title="Privacy Platform" allowfullscreen></iframe></div><div class="vid-title">Privacy Platform Overview</div></div>
+<div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/c2493525-7678-47b9-b84d-4bbfd584f713" title="Privacy Monitor Dashboard" allowfullscreen></iframe></div><div class="vid-title">Privacy Monitor Dashboard</div></div>
+<div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/ff601b66-bddb-4582-9603-ce41d296802d" title="Data Minimization Manager" allowfullscreen></iframe></div><div class="vid-title">Data Minimization Manager</div></div>
+<div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/69cec78f-f554-493e-934a-c28700dad133" title="Copilot Privacy Protection" allowfullscreen></iframe></div><div class="vid-title">Copilot Privacy Protection</div></div>
+<div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/ddf232cc-fec3-48c8-94bc-e3fda3dacc6d" title="D&amp;M for Purview" allowfullscreen></iframe></div><div class="vid-title">D&amp;M for Purview</div></div>
+<div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/9f55426a-9c0f-4262-b68a-956096d56344" title="DataSubject Manager" allowfullscreen></iframe></div><div class="vid-title">Data Subject Manager</div></div>
+</div>
+</div>
+<div class="final-cta" id="cta">
+  <h2>Protect the people<br>behind the data.</h2>
+  <p>Get a free privacy & security review. We'll show you what needs a human decision.</p>
+  <a href="#" class="btn-warm">Book your review</a>
+</div>
+
+<footer><div>&copy; 2026 Data & More ApS &middot; Copenhagen</div><div class="footer-links"><a href="#">Privacy</a><a href="#">Impressum</a><a href="#">DPA</a></div></footer>
+<script>
+const reveals=document.querySelectorAll('.reveal');const observer=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('visible')})},{threshold:.12});reveals.forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>

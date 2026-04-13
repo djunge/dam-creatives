@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data & More — The Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#f8f9fb;--white:#fff;--ink:#111827;--muted:#6b7280;
+  --orange:#ff6e00;--blue:#3b82f6;--green:#10b981;--red:#ef4444;
+  --border:#e5e7eb;--surface:#f3f4f6;--purple:#8b5cf6;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;overflow-x:hidden}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:14px 48px;background:rgba(248,249,251,.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-logo{font-weight:800;font-size:18px;letter-spacing:-.5px}.nav-logo span{color:var(--orange)}
+.nav-links{display:flex;gap:28px;list-style:none;align-items:center}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:13px;font-weight:600;transition:color .2s}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{background:var(--ink)!important;color:var(--white)!important;padding:8px 20px;border-radius:8px}
+.nav-cta:hover{background:var(--orange)!important}
+
+/* HERO — product-first dashboard preview */
+.hero{padding:100px 48px 60px;max-width:1300px;margin:0 auto;text-align:center}
+.hero .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:2px;color:var(--orange);margin-bottom:16px;font-weight:600}
+.hero h1{font-size:48px;font-weight:800;line-height:1.1;letter-spacing:-2px;margin-bottom:16px}
+.hero .sub{font-size:17px;color:var(--muted);max-width:560px;margin:0 auto 32px}
+.btn-dark{display:inline-block;background:var(--ink);color:var(--white);padding:13px 32px;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px;transition:background .2s}
+.btn-dark:hover{background:var(--orange)}
+.btn-outline{display:inline-block;color:var(--ink);padding:13px 32px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px;border:1px solid var(--border);margin-left:12px;transition:border-color .2s}
+.btn-outline:hover{border-color:var(--orange);color:var(--orange)}
+
+/* DASHBOARD MOCKUP */
+.dashboard-hero{margin-top:56px;background:var(--white);border:1px solid var(--border);border-radius:16px;padding:32px;box-shadow:0 4px 48px rgba(17,24,39,.06);position:relative;overflow:hidden}
+.dash-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.dash-header h3{font-size:16px;font-weight:700}.dash-header .badge{font-family:'IBM Plex Mono',monospace;font-size:11px;background:#dcfce7;color:#166534;padding:4px 10px;border-radius:4px;font-weight:600}
+.dash-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-bottom:24px}
+.dash-stat{background:var(--surface);border-radius:10px;padding:20px;text-align:center}
+.dash-stat .val{font-size:28px;font-weight:800;letter-spacing:-1px}
+.dash-stat .val.orange{color:var(--orange)}.dash-stat .val.blue{color:var(--blue)}.dash-stat .val.green{color:var(--green)}.dash-stat .val.red{color:var(--red)}.dash-stat .val.purple{color:var(--purple)}
+.dash-stat .lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
+/* Mini chart bars */
+.dash-chart{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+.chart-panel{background:var(--surface);border-radius:10px;padding:24px}
+.chart-panel h4{font-size:13px;font-weight:700;margin-bottom:16px;color:var(--ink)}
+.bar-chart{display:flex;align-items:flex-end;gap:8px;height:120px}
+.bar{border-radius:4px 4px 0 0;flex:1;min-width:0;transition:height .6s}
+.bar.b1{height:85%;background:var(--blue)}.bar.b2{height:60%;background:var(--orange)}.bar.b3{height:95%;background:var(--green)}.bar.b4{height:40%;background:var(--purple)}.bar.b5{height:70%;background:var(--blue)}.bar.b6{height:30%;background:var(--orange)}.bar.b7{height:55%;background:var(--green)}.bar.b8{height:80%;background:var(--blue)}.bar.b9{height:45%;background:var(--orange)}.bar.b10{height:20%;background:var(--green)}.bar.b11{height:65%;background:var(--purple)}.bar.b12{height:35%;background:var(--blue)}
+.risk-list{list-style:none}
+.risk-item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px}
+.risk-item:last-child{border-bottom:none}
+.risk-dot{width:8px;height:8px;border-radius:50%;margin-right:10px;display:inline-block}
+.risk-dot.high{background:var(--red)}.risk-dot.med{background:var(--orange)}.risk-dot.low{background:var(--green)}
+.risk-score{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:12px}
+
+/* SECTIONS */
+section{padding:100px 48px;max-width:1200px;margin:0 auto}
+.section-label{font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:3px;color:var(--orange);margin-bottom:12px;font-weight:600}
+.section-title{font-size:36px;font-weight:800;line-height:1.15;letter-spacing:-1.5px;margin-bottom:16px;max-width:560px}
+.section-body{font-size:16px;color:var(--muted);max-width:520px;margin-bottom:48px}
+
+/* PRODUCT FEATURES as dashboard cards */
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feature-tile{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:28px 24px;transition:border-color .3s,transform .3s}
+.feature-tile:hover{border-color:var(--orange);transform:translateY(-3px)}
+.feature-tile .ft-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-size:16px;font-weight:700}
+.ft-blue{background:#eff6ff;color:var(--blue)}.ft-orange{background:#fff7ed;color:var(--orange)}.ft-green{background:#ecfdf5;color:var(--green)}.ft-purple{background:#f5f3ff;color:var(--purple)}
+.feature-tile h4{font-size:15px;font-weight:700;margin-bottom:8px}
+.feature-tile p{font-size:13px;color:var(--muted);line-height:1.6}
+.feature-tile .ft-metric{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--orange);font-weight:600;margin-top:12px}
+
+/* VIDEO */
+.video-section{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:48px;max-width:900px;margin:0 auto;text-align:center}
+.video-embed{background:var(--surface);border-radius:12px;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;margin-top:32px;cursor:pointer;transition:box-shadow .3s;position:relative}
+.video-embed:hover{box-shadow:0 8px 32px rgba(17,24,39,.08)}
+.vp{width:64px;height:64px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center;color:var(--white);font-size:24px;box-shadow:0 4px 16px rgba(255,110,0,.3)}
+
+/* COMPLIANCE BADGES */
+.compliance-strip{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;padding:48px}
+.comp-badge{background:var(--white);border:1px solid var(--border);border-radius:8px;padding:14px 24px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:8px}
+.comp-badge .dot{width:8px;height:8px;border-radius:50%}
+.comp-badge .dot.gdpr{background:var(--blue)}.comp-badge .dot.nis2{background:var(--purple)}.comp-badge .dot.ccpa{background:var(--green)}.comp-badge .dot.ai{background:var(--orange)}
+
+/* CTA */
+.final-cta{text-align:center;padding:100px 48px;background:var(--ink);color:var(--white);border-radius:24px;max-width:1000px;margin:0 auto 80px}
+.final-cta h2{font-size:40px;font-weight:800;letter-spacing:-1.5px;margin-bottom:16px}
+.final-cta p{font-size:16px;color:#9ca3af;margin-bottom:32px;max-width:440px;margin-left:auto;margin-right:auto}
+.btn-cta{display:inline-block;background:var(--orange);color:var(--white);padding:14px 36px;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px;transition:transform .2s}
+.btn-cta:hover{transform:translateY(-2px)}
+
+footer{padding:40px 48px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
+footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--orange)}
+.footer-links{display:flex;gap:24px}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s,transform .7s}.reveal.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo">data<span>&</span>more</div>
+  <ul class="nav-links">
+    <li><a href="#features">Platform</a></li>
+    <li><a href="#video">Demo</a></li>
+    <li><a href="#compliance">Compliance</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#cta" class="nav-cta">Start free</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="eyebrow">Privacy Monitor &middot; Free for 250 accounts</div>
+  <h1>You can't breach data<br>that isn't there.</h1>
+  <p class="sub">AI Data Security through Verified Deletion. See your risk posture in real time.</p>
+  <a href="#" class="btn-dark">Try Privacy Monitor free</a>
+  <a href="#video" class="btn-outline">Watch demo</a>
+
+  <!-- DASHBOARD MOCKUP -->
+  <div class="dashboard-hero reveal">
+    <div class="dash-header">
+      <h3>Privacy Posture Dashboard</h3>
+      <span class="badge">&#9679; Live &middot; Scanning</span>
+    </div>
+    <div class="dash-stats">
+      <div class="dash-stat"><div class="val orange">847K</div><div class="lbl">Documents scanned</div></div>
+      <div class="dash-stat"><div class="val red">12,847</div><div class="lbl">Privacy data at risk</div></div>
+      <div class="dash-stat"><div class="val blue">6,291</div><div class="lbl">Pending verification</div></div>
+      <div class="dash-stat"><div class="val green">834K</div><div class="lbl">Verified clean</div></div>
+      <div class="dash-stat"><div class="val purple">98.5%</div><div class="lbl">Reduction rate</div></div>
+    </div>
+    <div class="dash-chart">
+      <div class="chart-panel">
+        <h4>Documents by category (last 12 months)</h4>
+        <div class="bar-chart">
+          <div class="bar b1"></div><div class="bar b2"></div><div class="bar b3"></div><div class="bar b4"></div><div class="bar b5"></div><div class="bar b6"></div><div class="bar b7"></div><div class="bar b8"></div><div class="bar b9"></div><div class="bar b10"></div><div class="bar b11"></div><div class="bar b12"></div>
+        </div>
+      </div>
+      <div class="chart-panel">
+        <h4>Top risk areas</h4>
+        <ul class="risk-list">
+          <li class="risk-item"><span><span class="risk-dot high"></span>Legacy email archives</span><span class="risk-score" style="color:var(--red)">HIGH</span></li>
+          <li class="risk-item"><span><span class="risk-dot high"></span>Shared file drives</span><span class="risk-score" style="color:var(--red)">HIGH</span></li>
+          <li class="risk-item"><span><span class="risk-dot med"></span>SharePoint sites</span><span class="risk-score" style="color:var(--orange)">MED</span></li>
+          <li class="risk-item"><span><span class="risk-dot med"></span>OneDrive accounts</span><span class="risk-score" style="color:var(--orange)">MED</span></li>
+          <li class="risk-item"><span><span class="risk-dot low"></span>Teams channels</span><span class="risk-score" style="color:var(--green)">LOW</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section id="features" class="reveal">
+  <div class="section-label">Platform</div>
+  <div class="section-title">One platform. Every unstructured source.</div>
+  <div class="section-body">Monitor, classify, verify, and delete — with dashboards that show exactly where you stand.</div>
+  <div class="feature-grid">
+    <div class="feature-tile"><div class="ft-icon ft-blue">M</div><h4>Privacy Monitor</h4><p>Free scanning across Exchange Online, OneDrive, SharePoint. Daily automated scans. Real-time privacy posture.</p><div class="ft-metric">Free for 250 accounts</div></div>
+    <div class="feature-tile"><div class="ft-icon ft-orange">D</div><h4>Minimization Manager</h4><p>Verified deletion workflow. Data owner notifications. Business-context review. Audit-ready reporting.</p><div class="ft-metric">350K data owners verifying</div></div>
+    <div class="feature-tile"><div class="ft-icon ft-green">S</div><h4>Data Subject Manager</h4><p>"Data Subjects at Risk" metric. DSAR handling. Per-person exposure profiles. Real-time compliance status.</p><div class="ft-metric">72hr DSAR response</div></div>
+    <div class="feature-tile"><div class="ft-icon ft-purple">C</div><h4>Classification Engine</h4><p>28 languages. Taxonomies, NLP, RegEx, OCR, face/ID recognition. Country-specific document classes. Sub-1% false positives.</p><div class="ft-metric">28 languages supported</div></div>
+    <div class="feature-tile"><div class="ft-icon ft-blue">P</div><h4>Purview Add-on</h4><p>Classification from D&M, sensitivity labels for Purview. DLP policies and retention rules flow downstream.</p><div class="ft-metric">Microsoft integration</div></div>
+    <div class="feature-tile"><div class="ft-icon ft-orange">A</div><h4>Copilot Privacy Protection</h4><p>Sensitivity labels prevent Copilot access to non-compliant data. &euro;1/month per account.</p><div class="ft-metric">&euro;1/mo per account</div></div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<div id="video" class="reveal" style="padding:0 48px 80px;">
+  <div class="video-section">
+    <div class="section-label">Demo</div>
+    <h2 style="font-size:28px;font-weight:800;margin-bottom:8px;">See the platform in action.</h2>
+    <p style="font-size:15px;color:var(--muted);">From scanning to verified deletion — the full workflow.</p>
+    <div class="video-embed" style="padding:0;aspect-ratio:16/9;">
+      <iframe src="https://share.synthesia.io/embeds/videos/c2493525-7678-47b9-b84d-4bbfd584f713" title="Privacy Monitor Dashboard" style="width:100%;height:100%;border:none;border-radius:12px;" allowfullscreen></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- COMPLIANCE -->
+<div id="compliance" class="compliance-strip reveal">
+  <div class="comp-badge"><span class="dot gdpr"></span>GDPR</div>
+  <div class="comp-badge"><span class="dot nis2"></span>NIS2</div>
+  <div class="comp-badge"><span class="dot ccpa"></span>CCPA</div>
+  <div class="comp-badge"><span class="dot ccpa"></span>PIPEDA</div>
+  <div class="comp-badge"><span class="dot ai"></span>EU AI Act</div>
+  <div class="comp-badge"><span class="dot nis2"></span>DORA</div>
+</div>
+
+<!-- VIDEOS FROM DATAANDMORE.COM -->
+<style>
+.dm-videos{padding:80px 48px;max-width:1200px;margin:0 auto}
+.dm-videos .vid-label{font-family:monospace;font-size:11px;text-transform:uppercase;letter-spacing:3px;color:#ff6e00;margin-bottom:16px;font-weight:600}
+.dm-videos h2{font-size:32px;font-weight:700;margin-bottom:8px;letter-spacing:-1px}
+.dm-videos .vid-sub{font-size:16px;color:#888;margin-bottom:40px}
+.vid-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.vid-card{border-radius:12px;overflow:hidden;border:1px solid rgba(128,128,128,.15);transition:transform .3s,box-shadow .3s}
+.vid-card:hover{transform:translateY(-3px);box-shadow:0 8px 32px rgba(0,0,0,.08)}
+.vid-card .vid-wrap{position:relative;padding-bottom:56.25%;height:0;overflow:hidden}
+.vid-card .vid-wrap iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none}
+.vid-card .vid-title{padding:14px 18px;font-size:14px;font-weight:600}
+@media(max-width:768px){.vid-grid{grid-template-columns:1fr}}
+</style>
+<div class="dm-videos reveal">
+<div class="vid-label">Platform videos</div>
+<h2>See Data &amp; More in action.</h2>
+<p class="vid-sub">Product walkthroughs from the live platform.</p>
+<div class="vid-grid">
+<div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/de0e24d6-af22-4d7d-a7f3-2b4599de53d7" title="Privacy Platform" allowfullscreen></iframe></div><div class="vid-title">Privacy Platform Overview</div></div>
+<div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/c2493525-7678-47b9-b84d-4bbfd584f713" title="Privacy Monitor Dashboard" allowfullscreen></iframe></div><div class="vid-title">Privacy Monitor Dashboard</div></div>
+<div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/ff601b66-bddb-4582-9603-ce41d296802d" title="Data Minimization Manager" allowfullscreen></iframe></div><div class="vid-title">Data Minimization Manager</div></div>
+<div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/69cec78f-f554-493e-934a-c28700dad133" title="Copilot Privacy Protection" allowfullscreen></iframe></div><div class="vid-title">Copilot Privacy Protection</div></div>
+<div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/ddf232cc-fec3-48c8-94bc-e3fda3dacc6d" title="D&amp;M for Purview" allowfullscreen></iframe></div><div class="vid-title">D&amp;M for Purview</div></div>
+<div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/9f55426a-9c0f-4262-b68a-956096d56344" title="DataSubject Manager" allowfullscreen></iframe></div><div class="vid-title">Data Subject Manager</div></div>
+</div>
+</div>
+
+<!-- CTA -->
+<div class="final-cta reveal" id="cta">
+  <h2>Start with 250 accounts. Free.</h2>
+  <p>Privacy Monitor scans your M365 environment daily. No credit card. See your risk posture in 24 hours.</p>
+  <a href="#" class="btn-cta">Try Privacy Monitor free</a>
+</div>
+
+<footer id="about"><div>&copy; 2026 Data & More ApS &middot; Copenhagen &middot; Calgary &middot; D&uuml;sseldorf</div><div class="footer-links"><a href="#">Privacy</a><a href="#">Impressum</a><a href="#">DPA</a></div></footer>
+<script>
+const reveals=document.querySelectorAll('.reveal');const observer=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('visible')})},{threshold:.1});reveals.forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>

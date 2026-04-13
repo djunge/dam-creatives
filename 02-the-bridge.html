@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data & More — The Bridge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Play:wght@400;700&family=Nunito:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --compliance: #f8f5f0;
+  --security: #0d1b2a;
+  --navy: #1a2744;
+  --orange: #ff6e00;
+  --green: #1a7a42;
+  --white: #ffffff;
+  --cream: #faf7f2;
+  --subtle: #8b92a0;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Nunito', sans-serif;
+  color: var(--navy);
+  background: var(--white);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 18px 48px;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(26,39,68,0.08);
+}
+.nav-logo {
+  font-family: 'Play', sans-serif;
+  font-weight: 700; font-size: 20px;
+}
+.nav-logo span { color: var(--orange); }
+.nav-links { display: flex; gap: 32px; list-style: none; align-items: center; }
+.nav-links a {
+  text-decoration: none; color: var(--navy);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px; font-weight: 600; letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--orange); }
+.nav-cta {
+  background: var(--orange) !important; color: var(--white) !important;
+  padding: 10px 24px; border-radius: 6px;
+  text-transform: none !important;
+}
+.nav-cta:hover { opacity: 0.9; }
+
+/* BRIDGE LINE — persistent orange line */
+.bridge-line {
+  position: fixed; left: 0; right: 0; top: 50%;
+  height: 3px; background: var(--orange);
+  z-index: 50; pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+.bridge-line.visible { opacity: 0.15; }
+
+/* HERO — SPLIT SCREEN */
+.hero {
+  min-height: 100vh; display: flex;
+  position: relative;
+}
+.hero-left, .hero-right {
+  flex: 1; display: flex;
+  align-items: center; justify-content: center;
+  padding: 120px 60px 80px;
+}
+.hero-left {
+  background: var(--compliance);
+  position: relative;
+}
+.hero-left::before {
+  content: '';
+  position: absolute; top: 0; right: 0; bottom: 0;
+  width: 1px;
+  background: var(--orange);
+}
+.hero-right {
+  background: var(--security);
+  color: #c8cdd6;
+}
+.hero-text {
+  max-width: 400px;
+}
+.hero-text .context {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px; text-transform: uppercase;
+  letter-spacing: 3px; margin-bottom: 24px;
+  opacity: 0.5;
+}
+.hero-left .context { color: var(--navy); }
+.hero-right .context { color: #607090; }
+.hero-text h2 {
+  font-family: 'Play', sans-serif;
+  font-size: 32px; font-weight: 700;
+  line-height: 1.3; margin-bottom: 20px;
+}
+.hero-left h2 { color: var(--navy); }
+.hero-right h2 { color: var(--white); }
+.hero-text p {
+  font-size: 16px; line-height: 1.7; opacity: 0.75;
+}
+
+/* BRIDGE CONNECTOR — orange band between hero halves */
+.hero-bridge {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  background: var(--orange);
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 30px rgba(255,110,0,0.4);
+}
+.hero-bridge svg { width: 24px; height: 24px; }
+
+/* TAGLINE STRIP */
+.tagline-strip {
+  background: var(--white);
+  text-align: center;
+  padding: 80px 48px;
+  border-bottom: 1px solid rgba(26,39,68,0.06);
+}
+.tagline-strip h1 {
+  font-family: 'Play', sans-serif;
+  font-size: 48px; font-weight: 700;
+  line-height: 1.15; letter-spacing: -1px;
+  margin-bottom: 16px;
+  color: var(--navy);
+}
+.tagline-strip .descriptor {
+  font-size: 18px; color: var(--subtle);
+  max-width: 600px; margin: 0 auto 36px;
+}
+.tagline-strip .dual-cta { display: flex; gap: 16px; justify-content: center; }
+.btn-primary {
+  display: inline-block;
+  background: var(--orange); color: var(--white);
+  padding: 14px 32px; border-radius: 8px;
+  text-decoration: none; font-weight: 700;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px; transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(255,110,0,0.3);
+}
+.btn-secondary {
+  display: inline-block;
+  background: transparent; color: var(--navy);
+  padding: 14px 32px; border-radius: 8px;
+  text-decoration: none; font-weight: 700;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px; border: 2px solid rgba(26,39,68,0.15);
+  transition: border-color 0.2s;
+}
+.btn-secondary:hover { border-color: var(--orange); color: var(--orange); }
+
+/* SECTIONS */
+section { padding: 100px 48px; max-width: 1200px; margin: 0 auto; }
+.section-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px; text-transform: uppercase;
+  letter-spacing: 3px; color: var(--orange);
+  margin-bottom: 16px; font-weight: 700;
+}
+.section-title {
+  font-family: 'Play', sans-serif;
+  font-size: 38px; font-weight: 700;
+  line-height: 1.2; margin-bottom: 20px;
+  max-width: 600px;
+}
+.section-body {
+  font-size: 17px; color: var(--subtle);
+  max-width: 560px; margin-bottom: 56px;
+}
+
+/* TWO-COLUMN FEATURE CARDS */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0;
+}
+.feature-card {
+  padding: 48px 40px;
+  border: 1px solid rgba(26,39,68,0.06);
+  position: relative;
+}
+.feature-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; bottom: 0;
+  width: 3px; background: var(--orange);
+  opacity: 0; transition: opacity 0.3s;
+}
+.feature-card:hover::before { opacity: 1; }
+.feature-card .lens {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px; text-transform: uppercase;
+  letter-spacing: 2px; margin-bottom: 16px; font-weight: 700;
+}
+.lens-compliance { color: #8a7a6a; }
+.lens-security { color: #4a7ab5; }
+.feature-card h4 {
+  font-family: 'Play', sans-serif;
+  font-size: 20px; font-weight: 700;
+  margin-bottom: 12px;
+}
+.feature-card p { font-size: 15px; color: #666; line-height: 1.7; }
+
+/* METHOD STEPS */
+.method-strip {
+  background: var(--navy);
+  padding: 80px 48px;
+  color: var(--white);
+}
+.method-inner { max-width: 1200px; margin: 0 auto; }
+.method-header {
+  text-align: center; margin-bottom: 64px;
+}
+.method-header .section-label { color: var(--orange); }
+.method-header h2 {
+  font-family: 'Play', sans-serif;
+  font-size: 36px; font-weight: 700;
+  color: var(--white);
+}
+.method-steps {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 48px; position: relative;
+}
+.method-steps::before {
+  content: '';
+  position: absolute; top: 32px; left: 15%; right: 15%;
+  height: 3px; background: var(--orange);
+  opacity: 0.3;
+}
+.method-step { text-align: center; position: relative; }
+.step-dot {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  background: rgba(255,110,0,0.15);
+  border: 3px solid var(--orange);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 24px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700; font-size: 18px;
+  color: var(--orange);
+}
+.method-step h3 {
+  font-family: 'Play', sans-serif;
+  font-size: 22px; font-weight: 700;
+  margin-bottom: 12px;
+}
+.method-step p { font-size: 14px; color: #8b92a0; line-height: 1.7; max-width: 300px; margin: 0 auto; }
+
+/* PROOF SECTION */
+.proof-grid {
+  display: grid; grid-template-columns: repeat(4,1fr);
+  gap: 32px;
+}
+.proof-card {
+  background: var(--cream);
+  border-radius: 12px;
+  padding: 40px 32px;
+  text-align: center;
+  transition: transform 0.3s;
+}
+.proof-card:hover { transform: translateY(-4px); }
+.proof-card .number {
+  font-family: 'Play', sans-serif;
+  font-size: 40px; font-weight: 700;
+  color: var(--navy); margin-bottom: 8px;
+}
+.proof-card .number span { color: var(--orange); }
+.proof-card .desc { font-size: 14px; color: var(--subtle); }
+
+/* VERTICAL TABS */
+.verticals-section { background: var(--cream); padding: 100px 48px; }
+.verticals-inner { max-width: 1200px; margin: 0 auto; }
+.vertical-tabs {
+  display: flex; gap: 8px; margin-bottom: 48px;
+  flex-wrap: wrap;
+}
+.vertical-tab {
+  padding: 10px 24px;
+  border-radius: 100px;
+  border: 2px solid rgba(26,39,68,0.1);
+  background: var(--white);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px; font-weight: 600;
+  color: var(--navy); cursor: pointer;
+  transition: all 0.2s;
+}
+.vertical-tab:hover, .vertical-tab.active {
+  border-color: var(--orange);
+  background: var(--orange);
+  color: var(--white);
+}
+.vertical-content {
+  display: grid; grid-template-columns: repeat(2,1fr);
+  gap: 32px;
+}
+.vertical-card {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 40px;
+  border: 1px solid rgba(26,39,68,0.06);
+}
+.vertical-card h4 {
+  font-family: 'Play', sans-serif;
+  font-size: 18px; font-weight: 700;
+  margin-bottom: 12px;
+}
+.vertical-card p { font-size: 14px; color: #666; line-height: 1.7; }
+.vertical-card .stat {
+  margin-top: 16px; padding-top: 16px;
+  border-top: 1px solid rgba(26,39,68,0.06);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px; color: var(--orange);
+  font-weight: 700; letter-spacing: 0.5px;
+}
+
+/* MICROSOFT SECTION */
+.microsoft-section {
+  background: var(--navy); padding: 100px 48px;
+  text-align: center; color: var(--white);
+}
+.microsoft-inner { max-width: 800px; margin: 0 auto; }
+.microsoft-inner .section-label { color: var(--orange); }
+.microsoft-inner h2 {
+  font-family: 'Play', sans-serif;
+  font-size: 36px; font-weight: 700;
+  margin-bottom: 20px; color: var(--white);
+}
+.microsoft-inner p { font-size: 17px; color: #8b92a0; margin-bottom: 40px; line-height: 1.7; }
+.ms-badges {
+  display: flex; gap: 24px; justify-content: center; flex-wrap: wrap;
+}
+.ms-badge {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  padding: 20px 32px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px; font-weight: 600;
+  color: var(--white); letter-spacing: 0.3px;
+}
+
+/* CTA SECTION */
+.final-cta {
+  text-align: center; padding: 120px 48px;
+  background: var(--white);
+}
+.final-cta h2 {
+  font-family: 'Play', sans-serif;
+  font-size: 42px; font-weight: 700;
+  letter-spacing: -0.5px; margin-bottom: 16px;
+  color: var(--navy);
+}
+.final-cta p {
+  font-size: 17px; color: var(--subtle);
+  margin-bottom: 36px; max-width: 500px; margin-left: auto; margin-right: auto;
+}
+
+/* FOOTER */
+footer {
+  background: var(--security);
+  padding: 48px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 13px; color: #607090;
+}
+footer a { color: #607090; text-decoration: none; }
+footer a:hover { color: var(--orange); }
+.footer-links { display: flex; gap: 24px; }
+
+/* REVEAL */
+.reveal {
+  opacity: 0; transform: translateY(30px);
+  transition: opacity 0.8s, transform 0.8s;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">data<span>&</span>more</div>
+  <ul class="nav-links">
+    <li><a href="#platform">Platform</a></li>
+    <li><a href="#method">Method</a></li>
+    <li><a href="#customers">Customers</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#cta" class="nav-cta">Get a review</a></li>
+  </ul>
+</nav>
+
+<!-- HERO — SPLIT -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-text">
+      <div class="context">Compliance</div>
+      <h2>We came from the world of compliance, where deletion was a legal requirement.</h2>
+      <p>GDPR since May 2018. 200+ organizations. 350,000 data owners verifying every deletion.</p>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-text">
+      <div class="context">AI Security</div>
+      <h2>We moved into the world of AI, where deletion is a security requirement.</h2>
+      <p>Every Copilot deployment inherits your data debt. The fastest way to reduce AI exposure is to delete what shouldn't be there.</p>
+    </div>
+  </div>
+  <div class="hero-bridge">
+    <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+  </div>
+</div>
+
+<!-- TAGLINE STRIP -->
+<div class="tagline-strip reveal">
+  <h1>You can't breach data that isn't there.</h1>
+  <p class="descriptor">AI Data Security and Privacy Compliance through Verified Deletion.</p>
+  <div class="dual-cta">
+    <a href="#" class="btn-primary">I'm here for AI security</a>
+    <a href="#" class="btn-secondary">I'm here for compliance</a>
+  </div>
+</div>
+
+<!-- TWO-LENS FEATURES -->
+<section id="platform" class="reveal">
+  <div class="section-label">Platform</div>
+  <div class="section-title">Same product. Two entry points.</div>
+  <div class="section-body">Whether you're a DPO enforcing GDPR or a CISO reducing AI exposure — the answer is the same.</div>
+</section>
+
+<div style="max-width:1200px;margin:0 auto;padding:0 48px 80px;" class="reveal">
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="lens lens-compliance">Compliance lens</div>
+      <h4>Identify personal data for GDPR Article 5</h4>
+      <p>Scan email, SharePoint, OneDrive, and file shares for personal data with no documented legitimate interest. 28-language classification.</p>
+    </div>
+    <div class="feature-card">
+      <div class="lens lens-security">Security lens</div>
+      <h4>Map personal data before Copilot exposes it</h4>
+      <p>Find what AI is about to surface across your Microsoft 365 environment. Reduce the blast radius before the breach happens.</p>
+    </div>
+    <div class="feature-card">
+      <div class="lens lens-compliance">Compliance lens</div>
+      <h4>Data subject access requests in 72 hours</h4>
+      <p>The Data Subject Manager gives DPOs a comprehensive overview of all data subjects and identifies which have privacy data at risk.</p>
+    </div>
+    <div class="feature-card">
+      <div class="lens lens-security">Security lens</div>
+      <h4>Know what was breached — fast</h4>
+      <p>When compromised data surfaces, scan the full environment to determine scope and meet legal notification timelines.</p>
+    </div>
+    <div class="feature-card">
+      <div class="lens lens-compliance">Compliance lens</div>
+      <h4>Delete data past its retention period</h4>
+      <p>The Minimization Manager ensures every deletion is verified by the data owner and produces audit-ready reporting.</p>
+    </div>
+    <div class="feature-card">
+      <div class="lens lens-security">Security lens</div>
+      <h4>Shrink the attack surface permanently</h4>
+      <p>Verified deletion removes the data AI shouldn't find. Not quarantined. Not archived. Gone. The only data that can't leak.</p>
+    </div>
+  </div>
+</div>
+
+<!-- METHOD -->
+<div class="method-strip reveal" id="method">
+  <div class="method-inner">
+    <div class="method-header">
+      <div class="section-label">The Method</div>
+      <h2>Classify. Verify. Minimize.</h2>
+    </div>
+    <div class="method-steps">
+      <div class="method-step">
+        <div class="step-dot">1</div>
+        <h3>Classify</h3>
+        <p>Automated scanning across email, SharePoint, OneDrive, Teams, and file shares. 28 languages. NLP, RegEx, taxonomies.</p>
+      </div>
+      <div class="method-step">
+        <div class="step-dot">2</div>
+        <h3>Verify</h3>
+        <p>The data owner confirms. Not the system. Not a policy engine. The person who knows the business context. Every time.</p>
+      </div>
+      <div class="method-step">
+        <div class="step-dot">3</div>
+        <h3>Minimize</h3>
+        <p>Confirmed data is deleted. Audit-ready reporting proves it. The data is gone. The risk is gone. The loop continues.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROOF -->
+<section class="reveal">
+  <div class="section-label">Proof</div>
+  <div class="section-title">Seven years of evidence.</div>
+  <div style="margin-top:48px;">
+    <div class="proof-grid">
+      <div class="proof-card">
+        <div class="number">7<span>B</span></div>
+        <div class="desc">datasets monitored</div>
+      </div>
+      <div class="proof-card">
+        <div class="number">350<span>K</span></div>
+        <div class="desc">data owners verifying</div>
+      </div>
+      <div class="proof-card">
+        <div class="number">200<span>+</span></div>
+        <div class="desc">organizations</div>
+      </div>
+      <div class="proof-card">
+        <div class="number">28</div>
+        <div class="desc">languages</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VERTICALS -->
+<div class="verticals-section reveal" id="customers">
+  <div class="verticals-inner">
+    <div class="section-label">Customers</div>
+    <div class="section-title" style="margin-bottom:32px;">Six verticals. One methodology.</div>
+    <div class="vertical-tabs">
+      <div class="vertical-tab active">Public Sector</div>
+      <div class="vertical-tab">Defense</div>
+      <div class="vertical-tab">Finance</div>
+      <div class="vertical-tab">Healthcare</div>
+      <div class="vertical-tab">Aviation</div>
+      <div class="vertical-tab">NGO</div>
+    </div>
+    <div class="vertical-content">
+      <div class="vertical-card">
+        <h4>Municipality cleans sensitive citizen data</h4>
+        <p>Legacy file shares containing sensitive citizen records — classified, verified with department owners, and deleted with full audit trail.</p>
+        <div class="stat">28M documents scanned &middot; 98% verified within 30 days</div>
+      </div>
+      <div class="vertical-card">
+        <h4>National agency reduces Copilot exposure</h4>
+        <p>Before rolling out Microsoft Copilot, the agency used D&M to identify and remove personal data from shared environments.</p>
+        <div class="stat">12,000 mailboxes &middot; 340M documents &middot; Zero disruption</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MICROSOFT -->
+<div class="microsoft-section reveal">
+  <div class="microsoft-inner">
+    <div class="section-label">Microsoft Integration</div>
+    <h2>The verified deletion layer for Microsoft's AI stack.</h2>
+    <p>Microsoft Purview tells you what you have. Copilot uses what you have. Data & More deletes what you shouldn't have. We're the layer between discovery and exposure.</p>
+    <div class="ms-badges">
+      <div class="ms-badge">Microsoft Purview Add-on</div>
+      <div class="ms-badge">Copilot Privacy Protection</div>
+      <div class="ms-badge">M365 Full Coverage</div>
+    </div>
+  </div>
+</div>
+
+<!-- FINAL CTA -->
+<!-- VIDEOS FROM DATAANDMORE.COM -->
+<style>
+.dm-videos{padding:80px 48px;max-width:1200px;margin:0 auto}
+.dm-videos .vid-label{font-family:monospace;font-size:11px;text-transform:uppercase;letter-spacing:3px;color:#ff6e00;margin-bottom:16px;font-weight:600}
+.dm-videos h2{font-size:32px;font-weight:700;margin-bottom:8px;letter-spacing:-1px}
+.dm-videos .vid-sub{font-size:16px;color:#888;margin-bottom:40px}
+.vid-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.vid-card{border-radius:12px;overflow:hidden;border:1px solid rgba(128,128,128,.15);transition:transform .3s,box-shadow .3s}
+.vid-card:hover{transform:translateY(-3px);box-shadow:0 8px 32px rgba(0,0,0,.08)}
+.vid-card .vid-wrap{position:relative;padding-bottom:56.25%;height:0;overflow:hidden}
+.vid-card .vid-wrap iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none}
+.vid-card .vid-title{padding:14px 18px;font-size:14px;font-weight:600}
+@media(max-width:768px){.vid-grid{grid-template-columns:1fr}}
+</style>
+<div class="dm-videos reveal">
+<div class="vid-label">Platform videos</div>
+<h2>See Data &amp; More in action.</h2>
+<p class="vid-sub">Product walkthroughs from the live platform.</p>
+<div class="vid-grid">
+<div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/de0e24d6-af22-4d7d-a7f3-2b4599de53d7" title="Privacy Platform" allowfullscreen></iframe></div><div class="vid-title">Privacy Platform Overview</div></div>
+<div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/c2493525-7678-47b9-b84d-4bbfd584f713" title="Privacy Monitor Dashboard" allowfullscreen></iframe></div><div class="vid-title">Privacy Monitor Dashboard</div></div>
+<div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/ff601b66-bddb-4582-9603-ce41d296802d" title="Data Minimization Manager" allowfullscreen></iframe></div><div class="vid-title">Data Minimization Manager</div></div>
+<div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/69cec78f-f554-493e-934a-c28700dad133" title="Copilot Privacy Protection" allowfullscreen></iframe></div><div class="vid-title">Copilot Privacy Protection</div></div>
+<div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/ddf232cc-fec3-48c8-94bc-e3fda3dacc6d" title="D&amp;M for Purview" allowfullscreen></iframe></div><div class="vid-title">D&amp;M for Purview</div></div>
+<div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/9f55426a-9c0f-4262-b68a-956096d56344" title="DataSubject Manager" allowfullscreen></iframe></div><div class="vid-title">Data Subject Manager</div></div>
+</div>
+</div>
+<div class="final-cta" id="cta">
+  <h2>Compliance became security.<br>We already did the hard part.</h2>
+  <p>Get a free privacy &amp; security review. We'll show you what needs to go before AI finds it.</p>
+  <a href="#" class="btn-primary">Book your review</a>
+</div>
+
+<!-- FOOTER -->
+<footer id="about">
+  <div>&copy; 2026 Data &amp; More ApS &middot; Copenhagen &middot; Calgary &middot; D&uuml;sseldorf &middot; Stockholm</div>
+  <div class="footer-links">
+    <a href="#">Privacy</a>
+    <a href="#">Impressum</a>
+    <a href="#">DPA</a>
+  </div>
+</footer>
+
+<script>
+// Reveal on scroll
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+reveals.forEach(el => observer.observe(el));
+
+// Vertical tab interaction
+document.querySelectorAll('.vertical-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.vertical-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

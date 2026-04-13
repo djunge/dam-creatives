@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data & More — The Receipt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,800&family=Nunito:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --teal: #1e3a5f;
+  --canvas: #fafaf8;
+  --white: #ffffff;
+  --orange: #ff6e00;
+  --green: #1a7a42;
+  --grey: #6b7280;
+  --light: #f0ede8;
+  --border: #e8e5de;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Nunito', sans-serif;
+  color: var(--teal);
+  background: var(--canvas);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 18px 48px;
+  background: rgba(250,250,248,0.95);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: 'Fraunces', serif;
+  font-weight: 700; font-size: 20px;
+  font-optical-sizing: auto;
+}
+.nav-logo span { color: var(--orange); }
+.nav-links { display: flex; gap: 32px; list-style: none; align-items: center; }
+.nav-links a {
+  text-decoration: none; color: var(--teal);
+  font-size: 14px; font-weight: 600;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--orange); }
+.nav-cta {
+  background: var(--teal) !important; color: var(--white) !important;
+  padding: 10px 24px; border-radius: 6px;
+}
+.nav-cta:hover { background: var(--orange) !important; }
+
+/* VERIFIED STAMP */
+.verified-stamp {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px; text-transform: uppercase;
+  letter-spacing: 1.5px; color: var(--green);
+  font-weight: 600;
+}
+.verified-stamp .check {
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--green);
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-size: 10px; line-height: 1;
+}
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 120px 48px 60px;
+  text-align: center;
+}
+.hero h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 800;
+  line-height: 1.15; letter-spacing: -1.5px;
+  margin-bottom: 40px; max-width: 700px;
+}
+
+/* THE RECEIPT — hero artifact */
+.receipt {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 40px 48px;
+  max-width: 540px; width: 100%;
+  text-align: left;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  line-height: 2;
+  color: var(--teal);
+  box-shadow: 0 4px 40px rgba(30,58,95,0.06);
+  margin-bottom: 40px;
+  position: relative;
+}
+.receipt::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 4px; background: var(--green);
+  border-radius: 12px 12px 0 0;
+}
+.receipt-header {
+  font-weight: 600; font-size: 11px;
+  text-transform: uppercase; letter-spacing: 2px;
+  color: var(--green);
+  padding-bottom: 16px; margin-bottom: 16px;
+  border-bottom: 1px dashed var(--border);
+}
+.receipt-row { display: flex; justify-content: space-between; }
+.receipt-key { color: var(--grey); }
+.receipt-val { font-weight: 500; text-align: right; max-width: 280px; }
+.receipt-divider {
+  border: none; border-top: 1px dashed var(--border);
+  margin: 16px 0;
+}
+.receipt-status {
+  font-weight: 600; color: var(--green);
+  font-size: 12px; text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+.hero-after {
+  font-size: 17px; color: var(--grey);
+  max-width: 500px;
+}
+.hero-after strong { color: var(--teal); }
+
+/* SECTION */
+section {
+  padding: 100px 48px;
+  max-width: 1100px; margin: 0 auto;
+}
+.section-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px; text-transform: uppercase;
+  letter-spacing: 3px; color: var(--orange);
+  margin-bottom: 16px; font-weight: 600;
+}
+.section-title {
+  font-family: 'Fraunces', serif;
+  font-size: 38px; font-weight: 700;
+  line-height: 1.2; margin-bottom: 20px;
+  max-width: 600px;
+}
+.section-body {
+  font-size: 17px; color: var(--grey);
+  max-width: 560px; margin-bottom: 56px;
+}
+
+/* PROBLEM SECTION */
+.problem-section {
+  background: var(--teal); color: var(--white);
+  padding: 100px 48px; text-align: center;
+}
+.problem-inner { max-width: 800px; margin: 0 auto; }
+.problem-inner .section-label { color: var(--orange); }
+.problem-inner h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 36px; font-weight: 700;
+  margin-bottom: 24px; color: var(--white);
+}
+.problem-inner p { font-size: 17px; color: #8ba0b8; line-height: 1.8; max-width: 620px; margin: 0 auto; }
+
+/* METHOD CARDS */
+.method-grid {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 24px;
+}
+.method-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 40px 32px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.method-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 32px rgba(30,58,95,0.08);
+}
+.method-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 3px;
+}
+.method-card:nth-child(1)::before { background: #3b82f6; }
+.method-card:nth-child(2)::before { background: var(--orange); }
+.method-card:nth-child(3)::before { background: var(--green); }
+.method-card .step-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px; text-transform: uppercase;
+  letter-spacing: 2px; margin-bottom: 16px; font-weight: 600;
+}
+.method-card:nth-child(1) .step-label { color: #3b82f6; }
+.method-card:nth-child(2) .step-label { color: var(--orange); }
+.method-card:nth-child(3) .step-label { color: var(--green); }
+.method-card h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 24px; font-weight: 700;
+  margin-bottom: 12px;
+}
+.method-card p { font-size: 14px; color: var(--grey); line-height: 1.7; }
+
+/* VERIFIED VS AUTOMATED */
+.comparison-section {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  margin: 0 auto;
+  max-width: 1000px;
+}
+.comparison-header {
+  background: var(--teal);
+  color: var(--white);
+  padding: 40px 48px;
+  text-align: center;
+}
+.comparison-header h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 700;
+}
+.comparison-header p { font-size: 15px; color: #8ba0b8; margin-top: 8px; }
+.comparison-body {
+  display: grid; grid-template-columns: 1fr 1fr;
+}
+.comp-col { padding: 40px 48px; }
+.comp-col:first-child { border-right: 1px solid var(--border); }
+.comp-col h4 {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px; text-transform: uppercase;
+  letter-spacing: 2px; margin-bottom: 24px; font-weight: 600;
+}
+.comp-col:first-child h4 { color: #dc2626; }
+.comp-col:last-child h4 { color: var(--green); }
+.comp-item {
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+  font-size: 14px; color: var(--grey);
+  display: flex; align-items: flex-start; gap: 10px;
+}
+.comp-item .icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+/* PROOF RECEIPTS */
+.proof-grid {
+  display: grid; grid-template-columns: repeat(4,1fr);
+  gap: 20px;
+}
+.proof-receipt {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 32px 24px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  line-height: 1.8;
+  transition: transform 0.3s;
+}
+.proof-receipt:hover { transform: translateY(-3px); }
+.proof-receipt .pr-number {
+  font-family: 'Fraunces', serif;
+  font-size: 36px; font-weight: 700;
+  color: var(--teal); margin-bottom: 4px;
+}
+.proof-receipt .pr-number span { color: var(--orange); }
+.proof-receipt .pr-label { color: var(--grey); margin-bottom: 12px; }
+.proof-receipt .pr-since {
+  font-size: 10px; text-transform: uppercase;
+  letter-spacing: 1.5px; color: var(--green);
+  padding-top: 12px; border-top: 1px dashed var(--border);
+}
+
+/* NOTIFICATION PREVIEW */
+.notification-preview {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 32px 40px;
+  max-width: 560px;
+  margin: 40px auto 0;
+  font-size: 15px; line-height: 1.8;
+  color: var(--teal);
+}
+.notification-preview .notif-from {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px; color: var(--grey);
+  text-transform: uppercase; letter-spacing: 1.5px;
+  margin-bottom: 16px;
+}
+.notification-preview .notif-action {
+  display: inline-block;
+  background: var(--green); color: var(--white);
+  padding: 8px 20px; border-radius: 6px;
+  font-weight: 700; font-size: 13px;
+  margin-top: 16px;
+}
+
+/* FINAL CTA */
+.final-cta {
+  text-align: center; padding: 120px 48px;
+  background: var(--teal); color: var(--white);
+}
+.final-cta h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 42px; font-weight: 700;
+  margin-bottom: 16px;
+}
+.final-cta p { font-size: 17px; color: #8ba0b8; margin-bottom: 36px; max-width: 500px; margin-left: auto; margin-right: auto; }
+.btn-cta {
+  display: inline-block;
+  background: var(--orange); color: var(--white);
+  padding: 16px 44px; border-radius: 8px;
+  text-decoration: none; font-weight: 700;
+  font-size: 15px; transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(255,110,0,0.35);
+}
+
+/* FOOTER */
+footer {
+  padding: 40px 48px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 13px; color: var(--grey);
+  border-top: 1px solid var(--border);
+}
+footer a { color: var(--grey); text-decoration: none; }
+footer a:hover { color: var(--orange); }
+.footer-links { display: flex; gap: 24px; }
+
+.reveal {
+  opacity: 0; transform: translateY(25px);
+  transition: opacity 0.7s, transform 0.7s;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">data<span>&</span>more</div>
+  <ul class="nav-links">
+    <li><a href="#platform">Platform</a></li>
+    <li><a href="#verified">Verified vs. Automated</a></li>
+    <li><a href="#customers">Customers</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#cta" class="nav-cta">Get a review</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>You can't breach data that isn't there.</h1>
+
+  <div class="receipt">
+    <div class="receipt-header">Verified Deletion Receipt</div>
+    <div class="receipt-row"><span class="receipt-key">Dataset</span><span class="receipt-val">Email archive &mdash; Marketing dept.</span></div>
+    <div class="receipt-row"><span class="receipt-key">Documents</span><span class="receipt-val">12,847 containing personal data</span></div>
+    <div class="receipt-row"><span class="receipt-key">Data owner</span><span class="receipt-val">[Redacted] &mdash; Marketing Lead</span></div>
+    <div class="receipt-row"><span class="receipt-key">Classification</span><span class="receipt-val">GDPR Art. 6 &mdash; No legit. interest</span></div>
+    <hr class="receipt-divider">
+    <div class="receipt-row"><span class="receipt-key">Verified</span><span class="receipt-val"><span class="verified-stamp"><span class="check">&check;</span> Data owner confirmed</span></span></div>
+    <div class="receipt-row"><span class="receipt-key">Deleted</span><span class="receipt-val">2026-03-14 09:41:22 UTC</span></div>
+    <div class="receipt-row"><span class="receipt-key">Audit ref</span><span class="receipt-val">DM-2026-03-00847291</span></div>
+    <hr class="receipt-divider">
+    <div class="receipt-status">&check; Complete &mdash; Data no longer exists.</div>
+  </div>
+
+  <p class="hero-after">This is what defensible deletion looks like.<br><strong>350,000 data owners</strong> have verified on our platform.</p>
+</div>
+
+<!-- PROBLEM -->
+<div class="problem-section reveal">
+  <div class="problem-inner">
+    <div class="section-label">The Problem</div>
+    <h2>AI finds everything. Including what you forgot to delete.</h2>
+    <p>Every Copilot deployment, every RAG pipeline, every internal LLM surfaces personal data from email, SharePoint, OneDrive, and file shares. The data you were supposed to delete under GDPR is now the data AI is about to expose to everyone with a license.</p>
+  </div>
+</div>
+
+<!-- METHOD -->
+<section id="platform" class="reveal">
+  <div class="section-label">The Method</div>
+  <div class="section-title">Classify. Verify. Minimize.</div>
+  <div class="section-body">Three steps. One outcome. Every deletion verified by the data owner.</div>
+
+  <div class="method-grid">
+    <div class="method-card">
+      <div class="step-label">01 &mdash; Classify</div>
+      <h3>Find the data.</h3>
+      <p>Automated scanning across email, SharePoint, OneDrive, Teams, and file shares. 28 languages. Taxonomies, NLP, RegEx. We find personal data in the places AI is most likely to leak it.</p>
+    </div>
+    <div class="method-card">
+      <div class="step-label">02 &mdash; Verify</div>
+      <h3>Ask the owner.</h3>
+      <p>Every deletion is confirmed by the data owner — the person who knows the business context. Not the system. Not a policy. A human with knowledge.</p>
+    </div>
+    <div class="method-card">
+      <div class="step-label">03 &mdash; Minimize</div>
+      <h3>Delete it. Prove it.</h3>
+      <p>Confirmed data is deleted — not archived, not quarantined. Audit-ready reporting documents every step. The data is gone. The proof remains.</p>
+    </div>
+  </div>
+
+  <!-- Human verification moment -->
+  <div class="notification-preview reveal">
+    <div class="notif-from">From: Data & More Privacy Platform</div>
+    Hi &mdash; we found <strong>847 documents</strong> with personal data in your archive. <strong>612</strong> have no documented business purpose. Would you like to review them before deletion?
+    <br>
+    <span class="notif-action">Review my data &rarr;</span>
+  </div>
+</section>
+
+<!-- VERIFIED VS AUTOMATED -->
+<section id="verified" class="reveal" style="padding-bottom:40px;">
+  <div class="section-label">The Difference</div>
+  <div class="section-title">Verified deletion vs. automated deletion.</div>
+  <div class="section-body">There are two ways to delete at scale. One holds up in audits. The other doesn't.</div>
+</section>
+
+<div style="max-width:1100px;margin:0 auto;padding:0 48px 100px;" class="reveal">
+  <div class="comparison-section">
+    <div class="comparison-header">
+      <h2>The critical difference</h2>
+      <p>Why "a human confirmed it" matters more than "the system decided"</p>
+    </div>
+    <div class="comparison-body">
+      <div class="comp-col">
+        <h4>&times; Automated Deletion</h4>
+        <div class="comp-item"><span class="icon">&times;</span> System decides what gets deleted</div>
+        <div class="comp-item"><span class="icon">&times;</span> No business context considered</div>
+        <div class="comp-item"><span class="icon">&times;</span> Audit trail: "policy triggered deletion"</div>
+        <div class="comp-item"><span class="icon">&times;</span> Legal position: "the algorithm decided"</div>
+        <div class="comp-item"><span class="icon">&times;</span> One misconfiguration = mass data loss</div>
+        <div class="comp-item"><span class="icon">&times;</span> Zero-touch sounds great until the audit</div>
+      </div>
+      <div class="comp-col">
+        <h4>&check; Verified Deletion</h4>
+        <div class="comp-item"><span class="icon">&check;</span> Data owner confirms every deletion</div>
+        <div class="comp-item"><span class="icon">&check;</span> Business context in every decision</div>
+        <div class="comp-item"><span class="icon">&check;</span> Audit trail: "owner verified, ref #DM-847291"</div>
+        <div class="comp-item"><span class="icon">&check;</span> Legal position: "a qualified person confirmed it"</div>
+        <div class="comp-item"><span class="icon">&check;</span> Verification catches false positives</div>
+        <div class="comp-item"><span class="icon">&check;</span> 350,000 data owners verifying on the platform</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROOF RECEIPTS -->
+<section class="reveal" id="customers">
+  <div class="section-label">Proof</div>
+  <div class="section-title">Earned, not claimed.</div>
+  <div style="margin-top:48px;">
+    <div class="proof-grid">
+      <div class="proof-receipt">
+        <div class="pr-number">7<span>B</span></div>
+        <div class="pr-label">Datasets monitored for compliance &amp; AI risk</div>
+        <div class="pr-since">&check; Verified &middot; Since May 2018</div>
+      </div>
+      <div class="proof-receipt">
+        <div class="pr-number">350<span>K</span></div>
+        <div class="pr-label">Data owners actively verifying deletions</div>
+        <div class="pr-since">&check; Verified &middot; Active platform users</div>
+      </div>
+      <div class="proof-receipt">
+        <div class="pr-number">200<span>+</span></div>
+        <div class="pr-label">Organizations across 6 regulated verticals</div>
+        <div class="pr-since">&check; Verified &middot; Public sector to defense</div>
+      </div>
+      <div class="proof-receipt">
+        <div class="pr-number">28</div>
+        <div class="pr-label">Languages in the classification engine</div>
+        <div class="pr-since">&check; Verified &middot; European-built</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<!-- VIDEOS FROM DATAANDMORE.COM -->
+<style>
+.dm-videos{padding:80px 48px;max-width:1200px;margin:0 auto}
+.dm-videos .vid-label{font-family:monospace;font-size:11px;text-transform:uppercase;letter-spacing:3px;color:#ff6e00;margin-bottom:16px;font-weight:600}
+.dm-videos h2{font-size:32px;font-weight:700;margin-bottom:8px;letter-spacing:-1px}
+.dm-videos .vid-sub{font-size:16px;color:#888;margin-bottom:40px}
+.vid-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.vid-card{border-radius:12px;overflow:hidden;border:1px solid rgba(128,128,128,.15);transition:transform .3s,box-shadow .3s}
+.vid-card:hover{transform:translateY(-3px);box-shadow:0 8px 32px rgba(0,0,0,.08)}
+.vid-card .vid-wrap{position:relative;padding-bottom:56.25%;height:0;overflow:hidden}
+.vid-card .vid-wrap iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none}
+.vid-card .vid-title{padding:14px 18px;font-size:14px;font-weight:600}
+@media(max-width:768px){.vid-grid{grid-template-columns:1fr}}
+</style>
+<div class="dm-videos reveal">
+<div class="vid-label">Platform videos</div>
+<h2>See Data &amp; More in action.</h2>
+<p class="vid-sub">Product walkthroughs from the live platform.</p>
+<div class="vid-grid">
+<div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/de0e24d6-af22-4d7d-a7f3-2b4599de53d7" title="Privacy Platform" allowfullscreen></iframe></div><div class="vid-title">Privacy Platform Overview</div></div>
+<div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/c2493525-7678-47b9-b84d-4bbfd584f713" title="Privacy Monitor Dashboard" allowfullscreen></iframe></div><div class="vid-title">Privacy Monitor Dashboard</div></div>
+<div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/ff601b66-bddb-4582-9603-ce41d296802d" title="Data Minimization Manager" allowfullscreen></iframe></div><div class="vid-title">Data Minimization Manager</div></div>
+<div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/69cec78f-f554-493e-934a-c28700dad133" title="Copilot Privacy Protection" allowfullscreen></iframe></div><div class="vid-title">Copilot Privacy Protection</div></div>
+<div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/ddf232cc-fec3-48c8-94bc-e3fda3dacc6d" title="D&amp;M for Purview" allowfullscreen></iframe></div><div class="vid-title">D&amp;M for Purview</div></div>
+<div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/9f55426a-9c0f-4262-b68a-956096d56344" title="DataSubject Manager" allowfullscreen></iframe></div><div class="vid-title">Data Subject Manager</div></div>
+</div>
+</div>
+<div class="final-cta" id="cta">
+  <h2>Your data is either defensible<br>or it isn't.</h2>
+  <p>The difference is a human verification. Get a free privacy &amp; security review.</p>
+  <a href="#" class="btn-cta">Book your review</a>
+</div>
+
+<!-- FOOTER -->
+<footer id="about">
+  <div>&copy; 2026 Data &amp; More ApS &middot; Copenhagen &middot; Calgary &middot; D&uuml;sseldorf</div>
+  <div class="footer-links">
+    <a href="#">Privacy</a>
+    <a href="#">Impressum</a>
+    <a href="#">DPA</a>
+  </div>
+</footer>
+
+<script>
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
