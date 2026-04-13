@@ -14,8 +14,77 @@
   --blush:#fff5ee;
 }
 html{scroll-behavior:smooth}
-body{font-family:'Inter',sans-serif;color:var(--ink);background:var(--cream);line-height:1.7;overflow-x:hidden}
 
+/* ========================================
+   ANIMATED GRADIENT MESH BACKGROUND
+   ======================================== */
+body{
+  font-family:'Inter',sans-serif;color:var(--ink);background:var(--cream);line-height:1.7;overflow-x:hidden;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 10%, #fff5ee 0%, transparent 55%),
+    radial-gradient(ellipse 70% 50% at 80% 20%, rgba(255,110,0,0.05) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 70% at 50% 80%, #fff5ee 0%, transparent 50%),
+    radial-gradient(ellipse 90% 40% at 70% 60%, rgba(255,110,0,0.03) 0%, transparent 60%),
+    var(--cream);
+  background-size: 200% 200%, 200% 200%, 200% 200%, 200% 200%, 100% 100%;
+  animation: meshShift 20s ease-in-out infinite;
+}
+
+@keyframes meshShift {
+  0%   { background-position: 0% 0%, 100% 0%, 0% 100%, 100% 50%, 0% 0%; }
+  25%  { background-position: 30% 20%, 70% 30%, 40% 80%, 60% 70%, 0% 0%; }
+  50%  { background-position: 60% 40%, 40% 60%, 80% 60%, 20% 90%, 0% 0%; }
+  75%  { background-position: 40% 60%, 60% 40%, 20% 40%, 80% 30%, 0% 0%; }
+  100% { background-position: 0% 0%, 100% 0%, 0% 100%, 100% 50%, 0% 0%; }
+}
+
+/* ========================================
+   BREATHING NOTIFICATION BOX-SHADOW
+   ======================================== */
+@keyframes breathe {
+  0%, 100% { box-shadow: 0 4px 32px rgba(26,26,46,0.04); }
+  50%      { box-shadow: 0 8px 48px rgba(255,110,0,0.08); }
+}
+
+/* ========================================
+   HANDWRITTEN WAVY UNDERLINE DRAW
+   ======================================== */
+@keyframes dashDraw {
+  0%   { stroke-dashoffset: 300; }
+  100% { stroke-dashoffset: 0; }
+}
+
+/* ========================================
+   ROLE CARD STAGGER ENTRANCE
+   ======================================== */
+@keyframes cardSlideUp {
+  0%   { opacity: 0; transform: translateY(40px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ========================================
+   FOUNDER PARALLAX FLOAT
+   ======================================== */
+@keyframes founderFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+
+/* ========================================
+   CURSOR AURA
+   ======================================== */
+#cursorAura{
+  position:fixed;top:0;left:0;width:400px;height:400px;
+  background:radial-gradient(circle 200px, rgba(255,110,0,0.04) 0%, transparent 70%);
+  pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);
+  transition: left 0.15s ease-out, top 0.15s ease-out;
+  will-change: left, top;
+}
+
+/* ========================================
+   NAV
+   ======================================== */
 nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:18px 48px;background:rgba(254,252,249,.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
 .nav-logo{font-family:'Source Serif 4',serif;font-weight:700;font-size:21px}.nav-logo span{color:var(--orange)}
 .nav-links{display:flex;gap:32px;list-style:none;align-items:center}
@@ -23,30 +92,55 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content
 .nav-links a:hover{color:var(--orange)}
 .nav-cta{background:var(--orange)!important;color:var(--white)!important;padding:10px 24px;border-radius:8px;font-weight:600!important}
 
-/* HERO — warm, open, human */
+/* ========================================
+   HERO — warm, open, human
+   ======================================== */
 .hero{min-height:100vh;display:flex;align-items:center;padding:120px 48px 80px;max-width:1200px;margin:0 auto;gap:80px}
 .hero-text{flex:1;max-width:560px}
 .hero-text .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:2px;color:var(--orange);margin-bottom:20px;font-weight:500}
 .hero-text h1{font-family:'Source Serif 4',serif;font-size:52px;font-weight:800;line-height:1.12;letter-spacing:-1.5px;margin-bottom:24px}
-.hero-text h1 em{font-style:normal;color:var(--orange)}
+.hero-text h1 em{
+  font-style:normal;color:var(--orange);
+  position:relative;display:inline;
+}
+.hero-text h1 em .wavy-underline{
+  position:absolute;bottom:-8px;left:0;width:100%;height:12px;
+  overflow:visible;
+}
+.hero-text h1 em .wavy-underline path{
+  stroke-dasharray: 300;
+  stroke-dashoffset: 300;
+}
+.hero-text h1 em .wavy-underline.animate path{
+  animation: dashDraw 1.6s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
 .hero-text .lead{font-size:18px;color:var(--soft);line-height:1.7;margin-bottom:32px}
 .btn-warm{display:inline-block;background:var(--orange);color:var(--white);padding:15px 36px;border-radius:10px;text-decoration:none;font-weight:700;font-size:15px;transition:transform .2s,box-shadow .2s}
 .btn-warm:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(255,110,0,.25)}
 
-/* HERO VIDEO */
+/* ========================================
+   HERO VIDEO
+   ======================================== */
 .hero-visual{flex:1;max-width:520px}
 .video-frame{background:var(--warm);border-radius:16px;overflow:hidden;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);position:relative;cursor:pointer;transition:box-shadow .3s}
 .video-frame:hover{box-shadow:0 12px 48px rgba(26,26,46,.08)}
 .video-play{width:72px;height:72px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center;color:var(--white);font-size:28px;box-shadow:0 4px 20px rgba(255,110,0,.3)}
 .video-label{position:absolute;bottom:16px;left:16px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--soft);background:rgba(254,252,249,.9);padding:4px 12px;border-radius:4px}
 
-/* NOTIFICATION — the emotional peak */
+/* ========================================
+   NOTIFICATION — the emotional peak
+   ======================================== */
 .notif-section{padding:100px 48px;max-width:900px;margin:0 auto;text-align:center}
 .notif-section .section-label{font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:3px;color:var(--orange);margin-bottom:16px}
 .notif-section h2{font-family:'Source Serif 4',serif;font-size:38px;font-weight:700;line-height:1.2;margin-bottom:24px;max-width:600px;margin-left:auto;margin-right:auto}
 .notif-section>p{font-size:17px;color:var(--soft);max-width:520px;margin:0 auto 48px;line-height:1.7}
 
-.notification{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:40px 48px;max-width:600px;margin:0 auto;text-align:left;box-shadow:0 4px 32px rgba(26,26,46,.04);position:relative}
+.notification{
+  background:var(--white);border:1px solid var(--border);border-radius:16px;padding:40px 48px;
+  max-width:600px;margin:0 auto;text-align:left;
+  box-shadow:0 4px 32px rgba(26,26,46,.04);position:relative;
+  animation: breathe 4s ease-in-out infinite;
+}
 .notification::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--orange);border-radius:16px 16px 0 0}
 .notif-header{display:flex;align-items:center;gap:12px;margin-bottom:20px}
 .notif-avatar{width:40px;height:40px;border-radius:50%;background:var(--blush);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:var(--orange)}
@@ -54,27 +148,48 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content
 .notification .body{font-size:16px;line-height:1.8;margin-bottom:24px}
 .notification .body strong{color:var(--ink)}
 .notif-actions{display:flex;gap:12px}
-.notif-btn{padding:10px 24px;border-radius:8px;font-size:14px;font-weight:600;border:none;cursor:pointer}
+.notif-btn{padding:10px 24px;border-radius:8px;font-size:14px;font-weight:600;border:none;cursor:pointer;transition:transform .2s}
+.notif-btn:hover{transform:translateY(-1px)}
 .notif-btn.primary{background:var(--green);color:var(--white)}
 .notif-btn.secondary{background:var(--warm);color:var(--ink);border:1px solid var(--border)}
 .notif-footnote{margin-top:20px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--soft);text-align:center}
 
-/* SECTION */
+/* ========================================
+   SECTIONS
+   ======================================== */
 section{padding:100px 48px;max-width:1200px;margin:0 auto}
 .section-label{font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:3px;color:var(--orange);margin-bottom:16px}
 .section-title{font-family:'Source Serif 4',serif;font-size:38px;font-weight:700;line-height:1.2;margin-bottom:20px;max-width:560px}
 .section-body{font-size:17px;color:var(--soft);max-width:520px;margin-bottom:48px;line-height:1.7}
 
-/* ROLE CARDS */
+/* ========================================
+   ROLE CARDS — stagger + elastic
+   ======================================== */
 .role-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.role-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:36px 28px;transition:transform .3s,box-shadow .3s}
+.role-card{
+  background:var(--white);border:1px solid var(--border);border-radius:14px;padding:36px 28px;
+  transition:transform .3s,box-shadow .3s;
+  opacity:0;transform:translateY(40px) scale(0.96);
+}
+.role-card.animate{
+  animation: cardSlideUp 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+.role-card:nth-child(1).animate{ animation-delay: 0ms; }
+.role-card:nth-child(2).animate{ animation-delay: 100ms; }
+.role-card:nth-child(3).animate{ animation-delay: 200ms; }
+.role-card:nth-child(4).animate{ animation-delay: 300ms; }
+.role-card:nth-child(5).animate{ animation-delay: 400ms; }
+.role-card:nth-child(6).animate{ animation-delay: 500ms; }
+
 .role-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(26,26,46,.06)}
 .role-emoji{font-size:32px;margin-bottom:16px}
 .role-card h4{font-size:17px;font-weight:700;margin-bottom:8px}
 .role-card .role-concern{font-size:13px;color:var(--orange);font-weight:600;margin-bottom:12px}
 .role-card p{font-size:14px;color:var(--soft);line-height:1.6}
 
-/* METHODOLOGY — warm cards */
+/* ========================================
+   METHODOLOGY — warm cards
+   ======================================== */
 .method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .method-card{border-radius:14px;padding:40px 32px;transition:transform .3s}
 .method-card:hover{transform:translateY(-3px)}
@@ -85,48 +200,125 @@ section{padding:100px 48px;max-width:1200px;margin:0 auto}
 .method-card h3{font-family:'Source Serif 4',serif;font-size:22px;font-weight:700;margin-bottom:12px}
 .method-card p{font-size:14px;color:var(--soft);line-height:1.7}
 
-/* VIDEO SECTION */
+/* ========================================
+   VIDEO SECTION
+   ======================================== */
 .video-section{background:var(--warm);padding:100px 48px;text-align:center}
 .video-inner{max-width:800px;margin:0 auto}
 .video-embed{background:var(--white);border-radius:16px;overflow:hidden;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);margin-top:40px;position:relative;cursor:pointer}
 .video-embed .video-play{width:80px;height:80px;font-size:32px}
 .video-embed .video-title{position:absolute;bottom:20px;left:20px;font-family:'Source Serif 4',serif;font-size:18px;font-weight:700;color:var(--ink);background:rgba(255,255,255,.9);padding:8px 16px;border-radius:8px}
 
-/* PROOF */
+/* ========================================
+   PROOF
+   ======================================== */
 .proof-strip{background:var(--ink);color:var(--white);padding:64px 48px}
 .proof-inner{max-width:1200px;margin:0 auto;display:flex;justify-content:center;gap:64px;flex-wrap:wrap;text-align:center}
 .proof-item .num{font-family:'Source Serif 4',serif;font-size:40px;font-weight:700}.proof-item .num span{color:var(--orange)}
 .proof-item .label{font-size:13px;color:#8b8d98;margin-top:4px}
 
-/* LOGOS */
+/* ========================================
+   LOGOS
+   ======================================== */
 .logos-section{text-align:center;padding:80px 48px}
 .logos-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:20px 40px;margin-top:32px}
 .logo-name{font-size:14px;font-weight:600;color:#ccc;transition:color .3s}.logo-name:hover{color:var(--ink)}
 
-/* ABOUT — founders with personality */
+/* ========================================
+   ABOUT — founders with personality
+   ======================================== */
 .about-section{padding:100px 48px}
 .about-inner{max-width:900px;margin:0 auto}
 .belief-block{font-family:'Source Serif 4',serif;font-size:24px;line-height:1.6;border-left:4px solid var(--orange);padding-left:28px;margin:40px 0;max-width:600px;color:var(--ink)}
 .founders-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:48px}
 .founder{text-align:center}
-.founder-pic{width:80px;height:80px;border-radius:50%;background:var(--blush);margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-family:'Source Serif 4',serif;font-size:22px;font-weight:700;color:var(--orange)}
+.founder-pic{
+  width:80px;height:80px;border-radius:50%;background:var(--blush);
+  margin:0 auto 14px;display:flex;align-items:center;justify-content:center;
+  font-family:'Source Serif 4',serif;font-size:22px;font-weight:700;color:var(--orange);
+  transition: transform 0.3s ease-out;
+  will-change: transform;
+}
+.founder-pic.float-active{
+  animation: founderFloat 3s ease-in-out infinite;
+}
+.founder:nth-child(1) .founder-pic.float-active{ animation-duration: 3s; }
+.founder:nth-child(2) .founder-pic.float-active{ animation-duration: 3.4s; animation-delay: 0.3s; }
+.founder:nth-child(3) .founder-pic.float-active{ animation-duration: 3.8s; animation-delay: 0.6s; }
+.founder:nth-child(4) .founder-pic.float-active{ animation-duration: 4.2s; animation-delay: 0.9s; }
+
 .founder h4{font-size:15px;font-weight:700;margin-bottom:4px}
 .founder p{font-size:13px;color:var(--soft)}
 .locations{display:flex;gap:24px;justify-content:center;margin-top:40px}
 .loc{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--soft);text-transform:uppercase;letter-spacing:1.5px}
 
-/* CTA */
+/* ========================================
+   CTA
+   ======================================== */
 .final-cta{text-align:center;padding:120px 48px;background:var(--white);border-top:1px solid var(--border)}
 .final-cta h2{font-family:'Source Serif 4',serif;font-size:42px;font-weight:700;margin-bottom:16px}
 .final-cta p{font-size:17px;color:var(--soft);margin-bottom:36px;max-width:460px;margin-left:auto;margin-right:auto}
 
+/* ========================================
+   FOOTER
+   ======================================== */
 footer{padding:40px 48px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--soft);border-top:1px solid var(--border)}
 footer a{color:var(--soft);text-decoration:none}footer a:hover{color:var(--orange)}
 .footer-links{display:flex;gap:24px}
-.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s,transform .7s}.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ========================================
+   REVEAL ANIMATION
+   ======================================== */
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s cubic-bezier(0.25, 0.1, 0.25, 1),transform .7s cubic-bezier(0.25, 0.1, 0.25, 1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ========================================
+   VIDEOS SECTION
+   ======================================== */
+.dm-videos{padding:80px 48px;max-width:1200px;margin:0 auto}
+.dm-videos .vid-label{font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:3px;color:#ff6e00;margin-bottom:16px;font-weight:600}
+.dm-videos h2{font-family:'Source Serif 4',serif;font-size:32px;font-weight:700;margin-bottom:8px;letter-spacing:-1px}
+.dm-videos .vid-sub{font-size:16px;color:#888;margin-bottom:40px}
+.vid-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.vid-card{border-radius:12px;overflow:hidden;border:1px solid rgba(128,128,128,.15);transition:transform .3s,box-shadow .3s;background:var(--white)}
+.vid-card:hover{transform:translateY(-3px);box-shadow:0 8px 32px rgba(0,0,0,.08)}
+.vid-card .vid-wrap{position:relative;padding-bottom:56.25%;height:0;overflow:hidden}
+.vid-card .vid-wrap iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none}
+.vid-card .vid-title{padding:14px 18px;font-size:14px;font-weight:600}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+@media(max-width:960px){
+  .hero{flex-direction:column;padding:120px 24px 60px;gap:48px}
+  .hero-text,.hero-visual{max-width:100%}
+  .hero-text h1{font-size:38px}
+  .role-grid{grid-template-columns:repeat(2,1fr)}
+  .method-grid{grid-template-columns:1fr}
+  .founders-grid{grid-template-columns:repeat(2,1fr)}
+  .proof-inner{gap:32px}
+  nav{padding:14px 24px}
+  .nav-links{gap:16px}
+  section{padding:80px 24px}
+  .notif-section{padding:80px 24px}
+  .notification{padding:28px 24px}
+  .vid-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .hero-text h1{font-size:32px}
+  .role-grid{grid-template-columns:1fr}
+  .founders-grid{grid-template-columns:repeat(2,1fr)}
+  .nav-links{display:none}
+  .proof-inner{gap:24px}
+  .proof-item .num{font-size:28px}
+}
 </style>
 </head>
 <body>
+
+<!-- CURSOR AURA -->
+<div id="cursorAura"></div>
+
 <nav>
   <div class="nav-logo">Data<span>&</span>More</div>
   <ul class="nav-links">
@@ -142,7 +334,7 @@ footer a{color:var(--soft);text-decoration:none}footer a:hover{color:var(--orang
 <div class="hero">
   <div class="hero-text">
     <div class="eyebrow">Verified by humans. Since 2018.</div>
-    <h1>A human confirmed it. <em>That's why it holds up.</em></h1>
+    <h1>A human confirmed it. <em>That's why it holds up.<svg class="wavy-underline" viewBox="0 0 100 12" preserveAspectRatio="none" style="position:absolute;bottom:-8px;left:0;width:100%;height:12px;overflow:visible;"><path d="M0,6 Q12.5,0 25,6 Q37.5,12 50,6 Q62.5,0 75,6 Q87.5,12 100,6" stroke="#ff6e00" stroke-width="2.5" fill="none" vector-effect="non-scaling-stroke"/></svg></em></h1>
     <p class="lead">We find personal data in email, SharePoint, OneDrive, and file shares — then the data owner verifies every deletion. Not the system. Not a policy. A person.</p>
     <a href="#method" class="btn-warm">See how verification works</a>
   </div>
@@ -217,7 +409,7 @@ footer a{color:var(--soft);text-decoration:none}footer a:hover{color:var(--orang
   <div class="section-label">Built for every seat at the table</div>
   <div class="section-title">One platform. Six perspectives.</div>
   <div class="section-body">From the boardroom to the data owner's inbox.</div>
-  <div class="role-grid">
+  <div class="role-grid" id="roleGrid">
     <div class="role-card"><div class="role-emoji">&#128187;</div><h4>CTO</h4><div class="role-concern">AI readiness & data architecture</div><p>Reduce unstructured data risk before AI systems expose it. Sits on top of Microsoft — doesn't replace it.</p></div>
     <div class="role-card"><div class="role-emoji">&#128274;</div><h4>CISO</h4><div class="role-concern">Breach prevention & blast radius</div><p>Shrink what attackers — and Copilot — can find. Verified deletion measurably reduces your exposure surface.</p></div>
     <div class="role-card"><div class="role-emoji">&#128188;</div><h4>CIO</h4><div class="role-concern">M365 integration & operations</div><p>Purview add-on, Copilot Privacy Protection, no extra agents. Plugs into what you already own.</p></div>
@@ -252,7 +444,7 @@ footer a{color:var(--soft);text-decoration:none}footer a:hover{color:var(--orang
     <div class="section-label">About</div>
     <div class="section-title">The people behind the deletion.</div>
     <div class="belief-block">"Personal data belongs to the individual, not the organization. Companies are caretakers. Caretaking means deleting what doesn't have a purpose."</div>
-    <div class="founders-grid">
+    <div class="founders-grid" id="foundersGrid">
       <div class="founder"><div class="founder-pic">DJ</div><h4>David Junge</h4><p>Product & Security</p></div>
       <div class="founder"><div class="founder-pic">LT</div><h4>Lars Taxgaard</h4><p>Denmark & Finance</p></div>
       <div class="founder"><div class="founder-pic">AS</div><h4>Andreas Str&oslash;bek</h4><p>Nordic & Partnerships</p></div>
@@ -264,34 +456,22 @@ footer a{color:var(--soft);text-decoration:none}footer a:hover{color:var(--orang
   </div>
 </div>
 
-<!-- CTA -->
 <!-- VIDEOS FROM DATAANDMORE.COM -->
-<style>
-.dm-videos{padding:80px 48px;max-width:1200px;margin:0 auto}
-.dm-videos .vid-label{font-family:monospace;font-size:11px;text-transform:uppercase;letter-spacing:3px;color:#ff6e00;margin-bottom:16px;font-weight:600}
-.dm-videos h2{font-size:32px;font-weight:700;margin-bottom:8px;letter-spacing:-1px}
-.dm-videos .vid-sub{font-size:16px;color:#888;margin-bottom:40px}
-.vid-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
-.vid-card{border-radius:12px;overflow:hidden;border:1px solid rgba(128,128,128,.15);transition:transform .3s,box-shadow .3s}
-.vid-card:hover{transform:translateY(-3px);box-shadow:0 8px 32px rgba(0,0,0,.08)}
-.vid-card .vid-wrap{position:relative;padding-bottom:56.25%;height:0;overflow:hidden}
-.vid-card .vid-wrap iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none}
-.vid-card .vid-title{padding:14px 18px;font-size:14px;font-weight:600}
-@media(max-width:768px){.vid-grid{grid-template-columns:1fr}}
-</style>
 <div class="dm-videos reveal">
-<div class="vid-label">Platform videos</div>
-<h2>See Data &amp; More in action.</h2>
-<p class="vid-sub">Product walkthroughs from the live platform.</p>
-<div class="vid-grid">
-<div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/de0e24d6-af22-4d7d-a7f3-2b4599de53d7" title="Privacy Platform" allowfullscreen></iframe></div><div class="vid-title">Privacy Platform Overview</div></div>
-<div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/c2493525-7678-47b9-b84d-4bbfd584f713" title="Privacy Monitor Dashboard" allowfullscreen></iframe></div><div class="vid-title">Privacy Monitor Dashboard</div></div>
-<div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/ff601b66-bddb-4582-9603-ce41d296802d" title="Data Minimization Manager" allowfullscreen></iframe></div><div class="vid-title">Data Minimization Manager</div></div>
-<div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/69cec78f-f554-493e-934a-c28700dad133" title="Copilot Privacy Protection" allowfullscreen></iframe></div><div class="vid-title">Copilot Privacy Protection</div></div>
-<div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/ddf232cc-fec3-48c8-94bc-e3fda3dacc6d" title="D&amp;M for Purview" allowfullscreen></iframe></div><div class="vid-title">D&amp;M for Purview</div></div>
-<div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/9f55426a-9c0f-4262-b68a-956096d56344" title="DataSubject Manager" allowfullscreen></iframe></div><div class="vid-title">Data Subject Manager</div></div>
+  <div class="vid-label">Platform videos</div>
+  <h2>See Data &amp; More in action.</h2>
+  <p class="vid-sub">Product walkthroughs from the live platform.</p>
+  <div class="vid-grid">
+    <div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/de0e24d6-af22-4d7d-a7f3-2b4599de53d7" title="Privacy Platform" allowfullscreen></iframe></div><div class="vid-title">Privacy Platform Overview</div></div>
+    <div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/c2493525-7678-47b9-b84d-4bbfd584f713" title="Privacy Monitor Dashboard" allowfullscreen></iframe></div><div class="vid-title">Privacy Monitor Dashboard</div></div>
+    <div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/ff601b66-bddb-4582-9603-ce41d296802d" title="Data Minimization Manager" allowfullscreen></iframe></div><div class="vid-title">Data Minimization Manager</div></div>
+    <div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/69cec78f-f554-493e-934a-c28700dad133" title="Copilot Privacy Protection" allowfullscreen></iframe></div><div class="vid-title">Copilot Privacy Protection</div></div>
+    <div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/ddf232cc-fec3-48c8-94bc-e3fda3dacc6d" title="D&amp;M for Purview" allowfullscreen></iframe></div><div class="vid-title">D&amp;M for Purview</div></div>
+    <div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/9f55426a-9c0f-4262-b68a-956096d56344" title="DataSubject Manager" allowfullscreen></iframe></div><div class="vid-title">Data Subject Manager</div></div>
+  </div>
 </div>
-</div>
+
+<!-- CTA -->
 <div class="final-cta" id="cta">
   <h2>Protect the people<br>behind the data.</h2>
   <p>Get a free privacy & security review. We'll show you what needs a human decision.</p>
@@ -299,8 +479,132 @@ footer a{color:var(--soft);text-decoration:none}footer a:hover{color:var(--orang
 </div>
 
 <footer><div>&copy; 2026 Data & More ApS &middot; Copenhagen</div><div class="footer-links"><a href="#">Privacy</a><a href="#">Impressum</a><a href="#">DPA</a></div></footer>
+
 <script>
-const reveals=document.querySelectorAll('.reveal');const observer=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('visible')})},{threshold:.12});reveals.forEach(el=>observer.observe(el));
+(function() {
+  'use strict';
+
+  /* ========================================
+     1. SCROLL-TRIGGERED REVEALS (IntersectionObserver)
+     ======================================== */
+  var reveals = document.querySelectorAll('.reveal');
+  var revealObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(function(el) { revealObserver.observe(el); });
+
+  /* ========================================
+     2. WAVY UNDERLINE STROKE ANIMATION
+     Triggers when the hero is loaded
+     ======================================== */
+  var wavyUnderline = document.querySelector('.wavy-underline');
+  if (wavyUnderline) {
+    // Small delay so user sees the drawing effect
+    setTimeout(function() {
+      wavyUnderline.classList.add('animate');
+    }, 600);
+  }
+
+  /* ========================================
+     3. STAGGERED ROLE CARD ANIMATION
+     ======================================== */
+  var roleGrid = document.getElementById('roleGrid');
+  if (roleGrid) {
+    var roleCards = roleGrid.querySelectorAll('.role-card');
+    var roleObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          roleCards.forEach(function(card) {
+            card.classList.add('animate');
+          });
+          roleObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    roleObserver.observe(roleGrid);
+  }
+
+  /* ========================================
+     4. FOUNDER PARALLAX FLOAT
+     Activates when the founders grid scrolls into view,
+     each avatar floats at a different speed/delay via CSS
+     ======================================== */
+  var foundersGrid = document.getElementById('foundersGrid');
+  if (foundersGrid) {
+    var founderPics = foundersGrid.querySelectorAll('.founder-pic');
+    var founderObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          founderPics.forEach(function(pic) {
+            pic.classList.add('float-active');
+          });
+        } else {
+          founderPics.forEach(function(pic) {
+            pic.classList.remove('float-active');
+          });
+        }
+      });
+    }, { threshold: 0.2 });
+    founderObserver.observe(foundersGrid);
+
+    // Additionally, apply subtle scroll-linked parallax
+    var lastScrollY = window.scrollY;
+    var ticking = false;
+
+    function updateFounderParallax() {
+      if (!foundersGrid) return;
+      var rect = foundersGrid.getBoundingClientRect();
+      var viewH = window.innerHeight;
+      // Only apply when founders section is in/near viewport
+      if (rect.top < viewH && rect.bottom > 0) {
+        var progress = (viewH - rect.top) / (viewH + rect.height);
+        founderPics.forEach(function(pic, i) {
+          var speed = 0.5 + (i * 0.3); // different speeds: 0.5, 0.8, 1.1, 1.4
+          var yOffset = (progress - 0.5) * 20 * speed;
+          pic.style.transform = 'translateY(' + yOffset.toFixed(2) + 'px)';
+        });
+      }
+      ticking = false;
+    }
+
+    window.addEventListener('scroll', function() {
+      lastScrollY = window.scrollY;
+      if (!ticking) {
+        requestAnimationFrame(updateFounderParallax);
+        ticking = true;
+      }
+    }, { passive: true });
+  }
+
+  /* ========================================
+     5. WARM CURSOR AURA
+     ======================================== */
+  var cursorAura = document.getElementById('cursorAura');
+  if (cursorAura) {
+    // Hide on touch devices
+    var isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+    if (isTouchDevice) {
+      cursorAura.style.display = 'none';
+    } else {
+      document.addEventListener('mousemove', function(e) {
+        cursorAura.style.left = e.clientX + 'px';
+        cursorAura.style.top = e.clientY + 'px';
+      });
+      // Hide when mouse leaves window
+      document.addEventListener('mouseleave', function() {
+        cursorAura.style.opacity = '0';
+      });
+      document.addEventListener('mouseenter', function() {
+        cursorAura.style.opacity = '1';
+      });
+    }
+  }
+
+})();
 </script>
 </body>
 </html>

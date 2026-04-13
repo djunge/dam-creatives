@@ -16,6 +16,9 @@
   --surface: #f5f5f3;
   --subtle: #999999;
   --light-grey: #e5e5e3;
+  --strike-progress: 0;
+  --hero-scale: 1;
+  --letter-collapse: 0.3em;
 }
 
 html { scroll-behavior: smooth; }
@@ -25,6 +28,20 @@ body {
   background: var(--white);
   line-height: 1.65;
   overflow-x: hidden;
+  position: relative;
+}
+
+/* NOISE / GRAIN TEXTURE OVERLAY */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
 }
 
 /* NAV */
@@ -73,7 +90,7 @@ nav {
 }
 .deletion-counter .label { margin-top: 2px; font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; }
 
-/* HERO */
+/* HERO — GIANT TYPOGRAPHY WITH SCALE */
 .hero {
   min-height: 100vh;
   display: flex; flex-direction: column;
@@ -81,33 +98,63 @@ nav {
   text-align: center;
   padding: 120px 48px 80px;
   position: relative;
+  overflow: hidden;
 }
 .hero-canvas {
   position: absolute; top: 0; left: 0; right: 0; bottom: 0;
   z-index: 0;
 }
-.hero-content { position: relative; z-index: 1; max-width: 800px; }
+.hero-content {
+  position: relative; z-index: 1;
+  max-width: 1100px;
+  transform: scale(var(--hero-scale));
+  transform-origin: center center;
+  will-change: transform;
+}
 .hero h1 {
   font-family: 'Instrument Sans', sans-serif;
-  font-size: 56px; font-weight: 700;
-  line-height: 1.1; letter-spacing: -2px;
-  margin-bottom: 28px;
+  font-size: clamp(56px, 10vw, 128px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -4px;
+  margin-bottom: 36px;
   opacity: 0; transform: translateY(20px);
   animation: fadeUp 1s 2s forwards;
+  /* Scroll-linked strikethrough */
+  text-decoration: line-through;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 4px;
+  -webkit-text-decoration-color: transparent;
+  transition: text-decoration-color 0.1s linear;
+}
+.hero h1.striking {
+  text-decoration-color: var(--orange);
+  -webkit-text-decoration-color: var(--orange);
+}
+/* Gradient mask for partial strikethrough effect */
+.hero h1 .strike-mask {
+  display: inline;
+  background: linear-gradient(90deg, var(--orange) var(--strike-progress), transparent var(--strike-progress));
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-decoration: line-through;
+  text-decoration-color: var(--orange);
+  -webkit-text-decoration-color: var(--orange);
+  text-decoration-thickness: 4px;
 }
 .hero .sub {
-  font-size: 19px; color: var(--subtle);
-  max-width: 560px; margin: 0 auto 40px;
+  font-size: 20px; color: var(--subtle);
+  max-width: 560px; margin: 0 auto 48px;
   opacity: 0; transform: translateY(15px);
   animation: fadeUp 1s 2.4s forwards;
 }
 .hero .cta-btn {
   display: inline-block;
   background: var(--orange); color: var(--white);
-  padding: 16px 40px; border-radius: 8px;
+  padding: 18px 48px; border-radius: 8px;
   text-decoration: none; font-weight: 700;
   font-family: 'Instrument Sans', sans-serif;
-  font-size: 15px; letter-spacing: 0.3px;
+  font-size: 16px; letter-spacing: 0.3px;
   transition: transform 0.2s, box-shadow 0.2s;
   opacity: 0; transform: translateY(15px);
   animation: fadeUp 1s 2.8s forwards;
@@ -121,9 +168,9 @@ nav {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* SECTIONS */
+/* SECTIONS — RADICAL WHITESPACE */
 section {
-  padding: 120px 48px;
+  padding: 200px 48px;
   max-width: 1200px;
   margin: 0 auto;
 }
@@ -135,28 +182,37 @@ section {
 }
 .section-title {
   font-family: 'Instrument Sans', sans-serif;
-  font-size: 40px; font-weight: 700;
-  line-height: 1.15; letter-spacing: -1.5px;
-  margin-bottom: 24px;
+  font-size: 48px; font-weight: 700;
+  line-height: 1.1; letter-spacing: -2px;
+  margin-bottom: 28px;
   max-width: 640px;
 }
 .section-body {
-  font-size: 17px; color: #555;
-  max-width: 580px; margin-bottom: 48px;
+  font-size: 18px; color: #555;
+  max-width: 580px; margin-bottom: 56px;
+}
+
+/* SCROLL-LINKED LETTER SPACING */
+.collapse-text {
+  letter-spacing: var(--letter-collapse);
+  transition: letter-spacing 0.05s linear;
+}
+.collapse-text.collapsed {
+  letter-spacing: normal;
 }
 
 /* BRIDGE NARRATIVE */
 .bridge {
   background: var(--surface);
-  padding: 120px 48px;
+  padding: 200px 48px;
   text-align: center;
 }
 .bridge-inner { max-width: 800px; margin: 0 auto; }
 .bridge-quote {
   font-family: 'Instrument Sans', sans-serif;
-  font-size: 28px; line-height: 1.5;
+  font-size: 30px; line-height: 1.55;
   font-weight: 500; letter-spacing: -0.5px;
-  margin-bottom: 16px;
+  margin-bottom: 20px;
 }
 .bridge-quote em { color: var(--orange); font-style: normal; font-weight: 700; }
 .bridge-attr {
@@ -170,10 +226,13 @@ section {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 2px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 48px;
 }
 .loop-step {
   background: var(--surface);
-  padding: 56px 40px;
+  padding: 64px 44px;
   position: relative;
   transition: background 0.3s;
 }
@@ -182,12 +241,12 @@ section {
   font-family: 'JetBrains Mono', monospace;
   font-size: 12px; color: var(--orange);
   letter-spacing: 2px; text-transform: uppercase;
-  margin-bottom: 20px;
+  margin-bottom: 24px;
 }
 .loop-step h3 {
   font-family: 'Instrument Sans', sans-serif;
-  font-size: 26px; font-weight: 700;
-  letter-spacing: -0.5px; margin-bottom: 16px;
+  font-size: 28px; font-weight: 700;
+  letter-spacing: -0.5px; margin-bottom: 18px;
 }
 .loop-step p { font-size: 15px; color: #666; line-height: 1.7; }
 .loop-arrow {
@@ -195,24 +254,28 @@ section {
   font-size: 20px; color: var(--orange); z-index: 2;
 }
 
-/* PROOF WALL */
+/* PROOF WALL — with countdown numbers */
 .proof-wall {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 2px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 48px;
 }
 .proof-card {
   background: var(--surface);
-  padding: 48px 36px;
+  padding: 56px 36px;
   text-align: center;
   transition: background 0.3s;
 }
 .proof-card:hover { background: #eeeee9; }
 .proof-card .number {
   font-family: 'Instrument Sans', sans-serif;
-  font-size: 42px; font-weight: 700;
-  letter-spacing: -1.5px;
-  margin-bottom: 8px;
+  font-size: 48px; font-weight: 700;
+  letter-spacing: -2px;
+  margin-bottom: 10px;
+  font-variant-numeric: tabular-nums;
 }
 .proof-card .number span { color: var(--orange); }
 .proof-card .desc {
@@ -221,11 +284,16 @@ section {
 }
 
 /* CUSTOMERS */
-.customer-section { text-align: center; }
+.customer-section {
+  text-align: center;
+  padding: 200px 48px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
 .customer-grid {
   display: flex; flex-wrap: wrap;
   justify-content: center; gap: 32px 48px;
-  margin-top: 48px;
+  margin-top: 56px;
 }
 .customer-name {
   font-family: 'Instrument Sans', sans-serif;
@@ -235,27 +303,27 @@ section {
 }
 .customer-name:hover { color: var(--black); }
 
-/* EMPTY STATE — bottom of case studies */
+/* EMPTY STATE */
 .empty-state {
   border: 2px dashed var(--light-grey);
   border-radius: 12px;
-  padding: 80px 40px;
+  padding: 100px 40px;
   text-align: center;
-  margin-top: 48px;
+  margin-top: 56px;
 }
 .empty-state p {
   font-family: 'Instrument Sans', sans-serif;
-  font-size: 20px; color: var(--subtle);
+  font-size: 22px; color: var(--subtle);
   font-weight: 500;
 }
 
 /* CASE STUDIES */
 .cases-grid {
   display: grid; grid-template-columns: repeat(2,1fr);
-  gap: 2px; margin-top: 48px;
+  gap: 2px; margin-top: 56px;
 }
 .case-card {
-  background: var(--surface); padding: 48px 40px;
+  background: var(--surface); padding: 56px 44px;
   transition: background 0.3s;
 }
 .case-card:hover { background: #eeeee9; }
@@ -263,36 +331,70 @@ section {
   font-family: 'JetBrains Mono', monospace;
   font-size: 11px; text-transform: uppercase;
   letter-spacing: 2px; color: var(--orange);
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 .case-card h4 {
   font-family: 'Instrument Sans', sans-serif;
-  font-size: 20px; font-weight: 700;
-  letter-spacing: -0.3px; margin-bottom: 12px;
+  font-size: 22px; font-weight: 700;
+  letter-spacing: -0.3px; margin-bottom: 14px;
 }
-.case-card p { font-size: 14px; color: #666; line-height: 1.7; }
+.case-card p { font-size: 15px; color: #666; line-height: 1.7; }
+
+/* VIDEOS */
+.dm-videos { padding: 120px 48px; max-width: 1200px; margin: 0 auto; }
+.dm-videos .vid-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; text-transform: uppercase;
+  letter-spacing: 3px; color: var(--orange);
+  margin-bottom: 16px; font-weight: 600;
+}
+.dm-videos h2 {
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 36px; font-weight: 700;
+  margin-bottom: 10px; letter-spacing: -1px;
+}
+.dm-videos .vid-sub { font-size: 16px; color: #888; margin-bottom: 48px; }
+.vid-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.vid-card {
+  border-radius: 12px; overflow: hidden;
+  border: 1px solid rgba(128,128,128,0.15);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.vid-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+}
+.vid-card .vid-wrap {
+  position: relative; padding-bottom: 56.25%;
+  height: 0; overflow: hidden;
+}
+.vid-card .vid-wrap iframe {
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 100%; border: none;
+}
+.vid-card .vid-title { padding: 14px 18px; font-size: 14px; font-weight: 600; }
 
 /* FINAL CTA */
 .final-cta {
-  text-align: center; padding: 140px 48px;
+  text-align: center; padding: 200px 48px;
   background: var(--black); color: var(--white);
 }
 .final-cta h2 {
   font-family: 'Instrument Sans', sans-serif;
-  font-size: 44px; font-weight: 700;
-  letter-spacing: -1.5px; margin-bottom: 20px;
+  font-size: 52px; font-weight: 700;
+  letter-spacing: -2px; margin-bottom: 24px;
 }
 .final-cta p {
-  font-size: 17px; color: #888;
-  margin-bottom: 40px; max-width: 480px; margin-left: auto; margin-right: auto;
+  font-size: 18px; color: #888;
+  margin-bottom: 48px; max-width: 500px; margin-left: auto; margin-right: auto;
 }
 .final-cta .cta-btn {
   display: inline-block;
   background: var(--orange); color: var(--white);
-  padding: 16px 48px; border-radius: 8px;
+  padding: 18px 56px; border-radius: 8px;
   text-decoration: none; font-weight: 700;
   font-family: 'Instrument Sans', sans-serif;
-  font-size: 15px; transition: transform 0.2s, box-shadow 0.2s;
+  font-size: 16px; transition: transform 0.2s, box-shadow 0.2s;
 }
 .final-cta .cta-btn:hover {
   transform: translateY(-2px);
@@ -316,6 +418,39 @@ footer a:hover { color: var(--orange); }
   transition: opacity 0.8s, transform 0.8s;
 }
 .reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .loop-grid { grid-template-columns: 1fr; }
+  .loop-arrow { display: none; }
+  .proof-wall { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  nav { padding: 16px 24px; }
+  .nav-links { gap: 16px; }
+  .nav-links a { font-size: 12px; }
+  .hero { padding: 100px 24px 60px; }
+  .hero h1 { font-size: 48px; letter-spacing: -2px; }
+  .hero-content { max-width: 100%; }
+  section { padding: 120px 24px; }
+  .section-title { font-size: 34px; letter-spacing: -1px; }
+  .bridge { padding: 120px 24px; }
+  .bridge-quote { font-size: 22px; }
+  .loop-grid { grid-template-columns: 1fr; padding: 0 24px; }
+  .proof-wall { grid-template-columns: 1fr; padding: 0 24px; }
+  .cases-grid { grid-template-columns: 1fr; }
+  .customer-section { padding: 120px 24px; }
+  .vid-grid { grid-template-columns: 1fr; }
+  .dm-videos { padding: 80px 24px; }
+  .final-cta { padding: 120px 24px; }
+  .final-cta h2 { font-size: 36px; }
+  footer { flex-direction: column; gap: 16px; text-align: center; padding: 32px 24px; }
+  .deletion-counter { right: 24px; }
+}
+@media (max-width: 480px) {
+  .nav-links { display: none; }
+  .hero h1 { font-size: 36px; letter-spacing: -1px; }
+}
 </style>
 </head>
 <body>
@@ -343,7 +478,7 @@ footer a:hover { color: var(--orange); }
 <section class="hero" id="top">
   <canvas class="hero-canvas" id="heroCanvas"></canvas>
   <div class="hero-content">
-    <h1>You can't breach data that isn't there.</h1>
+    <h1 id="heroTitle">You can't breach data that isn't there.</h1>
     <p class="sub">AI Data Security through Verified Deletion. Since 2018.</p>
     <a href="#method" class="cta-btn">See how it works</a>
   </div>
@@ -352,7 +487,7 @@ footer a:hover { color: var(--orange); }
 <!-- BRIDGE NARRATIVE -->
 <div class="bridge reveal">
   <div class="bridge-inner">
-    <p class="bridge-quote">
+    <p class="bridge-quote collapse-text">
       We came from the world of compliance, where deletion was a legal requirement.<br>
       We moved into the world of AI, where deletion is a <em>security</em> requirement.<br>
       Same action. New stakes.
@@ -364,7 +499,7 @@ footer a:hover { color: var(--orange); }
 <!-- METHOD — CLASSIFY / VERIFY / MINIMIZE -->
 <section id="method" class="reveal">
   <div class="section-label">The Method</div>
-  <div class="section-title">Three steps. One outcome.</div>
+  <div class="section-title collapse-text">Three steps. One outcome.</div>
   <div class="section-body">Every other vendor stops at discovery. We close the loop.</div>
 </section>
 
@@ -391,24 +526,24 @@ footer a:hover { color: var(--orange); }
 <!-- PROOF WALL -->
 <section id="proof" class="reveal">
   <div class="section-label">Proof</div>
-  <div class="section-title">Earned, not claimed.</div>
+  <div class="section-title collapse-text">Earned, not claimed.</div>
 </section>
 
-<div class="proof-wall reveal">
+<div class="proof-wall reveal" id="proofWall">
   <div class="proof-card">
-    <div class="number">7<span>B</span></div>
+    <div class="number" data-target="7" data-suffix="B">7<span>B</span></div>
     <div class="desc">datasets monitored<br>for compliance &amp; AI risk</div>
   </div>
   <div class="proof-card">
-    <div class="number">350<span>K</span></div>
+    <div class="number" data-target="350" data-suffix="K">350<span>K</span></div>
     <div class="desc">data owners<br>verifying on the platform</div>
   </div>
   <div class="proof-card">
-    <div class="number">200<span>+</span></div>
+    <div class="number" data-target="200" data-suffix="+">200<span>+</span></div>
     <div class="desc">organizations across<br>6 regulated verticals</div>
   </div>
   <div class="proof-card">
-    <div class="number">28</div>
+    <div class="number" data-target="28" data-suffix="">28</div>
     <div class="desc">languages in the<br>classification engine</div>
   </div>
 </div>
@@ -416,7 +551,7 @@ footer a:hover { color: var(--orange); }
 <!-- CASE STUDIES -->
 <section id="customers" class="reveal">
   <div class="section-label">Customers</div>
-  <div class="section-title">Less data. Less risk. Real outcomes.</div>
+  <div class="section-title collapse-text">Less data. Less risk. Real outcomes.</div>
   <div class="section-body">From municipalities protecting citizen data to airlines responding to breaches.</div>
 
   <div class="cases-grid">
@@ -474,34 +609,22 @@ footer a:hover { color: var(--orange); }
   </div>
 </section>
 
-<!-- FINAL CTA -->
 <!-- VIDEOS FROM DATAANDMORE.COM -->
-<style>
-.dm-videos{padding:80px 48px;max-width:1200px;margin:0 auto}
-.dm-videos .vid-label{font-family:monospace;font-size:11px;text-transform:uppercase;letter-spacing:3px;color:#ff6e00;margin-bottom:16px;font-weight:600}
-.dm-videos h2{font-size:32px;font-weight:700;margin-bottom:8px;letter-spacing:-1px}
-.dm-videos .vid-sub{font-size:16px;color:#888;margin-bottom:40px}
-.vid-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
-.vid-card{border-radius:12px;overflow:hidden;border:1px solid rgba(128,128,128,.15);transition:transform .3s,box-shadow .3s}
-.vid-card:hover{transform:translateY(-3px);box-shadow:0 8px 32px rgba(0,0,0,.08)}
-.vid-card .vid-wrap{position:relative;padding-bottom:56.25%;height:0;overflow:hidden}
-.vid-card .vid-wrap iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none}
-.vid-card .vid-title{padding:14px 18px;font-size:14px;font-weight:600}
-@media(max-width:768px){.vid-grid{grid-template-columns:1fr}}
-</style>
 <div class="dm-videos reveal">
-<div class="vid-label">Platform videos</div>
-<h2>See Data &amp; More in action.</h2>
-<p class="vid-sub">Product walkthroughs from the live platform.</p>
-<div class="vid-grid">
-<div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/de0e24d6-af22-4d7d-a7f3-2b4599de53d7" title="Privacy Platform" allowfullscreen></iframe></div><div class="vid-title">Privacy Platform Overview</div></div>
-<div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/c2493525-7678-47b9-b84d-4bbfd584f713" title="Privacy Monitor Dashboard" allowfullscreen></iframe></div><div class="vid-title">Privacy Monitor Dashboard</div></div>
-<div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/ff601b66-bddb-4582-9603-ce41d296802d" title="Data Minimization Manager" allowfullscreen></iframe></div><div class="vid-title">Data Minimization Manager</div></div>
-<div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/69cec78f-f554-493e-934a-c28700dad133" title="Copilot Privacy Protection" allowfullscreen></iframe></div><div class="vid-title">Copilot Privacy Protection</div></div>
-<div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/ddf232cc-fec3-48c8-94bc-e3fda3dacc6d" title="D&amp;M for Purview" allowfullscreen></iframe></div><div class="vid-title">D&amp;M for Purview</div></div>
-<div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/9f55426a-9c0f-4262-b68a-956096d56344" title="DataSubject Manager" allowfullscreen></iframe></div><div class="vid-title">Data Subject Manager</div></div>
+  <div class="vid-label">Platform videos</div>
+  <h2>See Data &amp; More in action.</h2>
+  <p class="vid-sub">Product walkthroughs from the live platform.</p>
+  <div class="vid-grid">
+    <div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/de0e24d6-af22-4d7d-a7f3-2b4599de53d7" title="Privacy Platform" allowfullscreen></iframe></div><div class="vid-title">Privacy Platform Overview</div></div>
+    <div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/c2493525-7678-47b9-b84d-4bbfd584f713" title="Privacy Monitor Dashboard" allowfullscreen></iframe></div><div class="vid-title">Privacy Monitor Dashboard</div></div>
+    <div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/ff601b66-bddb-4582-9603-ce41d296802d" title="Data Minimization Manager" allowfullscreen></iframe></div><div class="vid-title">Data Minimization Manager</div></div>
+    <div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/69cec78f-f554-493e-934a-c28700dad133" title="Copilot Privacy Protection" allowfullscreen></iframe></div><div class="vid-title">Copilot Privacy Protection</div></div>
+    <div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/ddf232cc-fec3-48c8-94bc-e3fda3dacc6d" title="D&amp;M for Purview" allowfullscreen></iframe></div><div class="vid-title">D&amp;M for Purview</div></div>
+    <div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/9f55426a-9c0f-4262-b68a-956096d56344" title="DataSubject Manager" allowfullscreen></iframe></div><div class="vid-title">Data Subject Manager</div></div>
+  </div>
 </div>
-</div>
+
+<!-- FINAL CTA -->
 <div class="final-cta" id="cta">
   <h2>Less data. Less risk.</h2>
   <p>Get a free privacy &amp; security review. We'll show you what Copilot is about to surface.</p>
@@ -519,10 +642,13 @@ footer a:hover { color: var(--orange); }
 </footer>
 
 <script>
-// Hero particle animation — documents appearing and dissolving
+// ============================================================
+// HERO PARTICLE ANIMATION — enhanced with dramatic subtraction
+// ============================================================
 const canvas = document.getElementById('heroCanvas');
 const ctx = canvas.getContext('2d');
 let particles = [];
+let scrollRatio = 0;
 
 function resize() {
   canvas.width = window.innerWidth;
@@ -533,28 +659,54 @@ window.addEventListener('resize', resize);
 
 class Particle {
   constructor() {
+    this.reset();
+  }
+  reset() {
     this.x = Math.random() * canvas.width;
     this.y = Math.random() * canvas.height;
     this.size = Math.random() * 3 + 1;
     this.opacity = Math.random() * 0.15 + 0.05;
+    this.baseOpacity = this.opacity;
     this.life = Math.random() * 400 + 200;
     this.maxLife = this.life;
-    this.dissolving = Math.random() > 0.6;
+    this.dissolving = Math.random() > 0.4;
+    this.vx = (Math.random() - 0.5) * 0.2;
+    this.vy = (Math.random() - 0.5) * 0.2;
+    this.deleted = false;
+    this.deleteSpeed = Math.random() * 0.03 + 0.01;
   }
   update() {
     this.life--;
-    if (this.dissolving && this.life < this.maxLife * 0.3) {
-      this.opacity *= 0.98;
+    this.x += this.vx;
+    this.y += this.vy;
+
+    // Dramatic deletion: as user scrolls, more particles vanish
+    const deleteThreshold = 1 - scrollRatio * 1.5;
+    if (Math.random() > deleteThreshold && !this.deleted) {
+      this.deleted = true;
     }
-    if (this.life <= 0) {
-      this.x = Math.random() * canvas.width;
-      this.y = Math.random() * canvas.height;
-      this.life = this.maxLife;
-      this.opacity = Math.random() * 0.15 + 0.05;
-      this.dissolving = Math.random() > 0.5;
+    if (this.deleted) {
+      this.opacity -= this.deleteSpeed;
+      this.size *= 0.995;
+      if (this.opacity <= 0) {
+        this.opacity = 0;
+        // Respawn slower when scrolled
+        if (Math.random() > scrollRatio * 0.7) {
+          this.reset();
+          this.deleted = false;
+        }
+      }
+    } else {
+      if (this.dissolving && this.life < this.maxLife * 0.3) {
+        this.opacity *= 0.98;
+      }
+      if (this.life <= 0) {
+        this.reset();
+      }
     }
   }
   draw() {
+    if (this.opacity <= 0) return;
     ctx.fillStyle = `rgba(17,17,17,${this.opacity})`;
     ctx.fillRect(this.x, this.y, this.size, this.size * 1.4);
   }
@@ -562,14 +714,16 @@ class Particle {
 
 for (let i = 0; i < 300; i++) particles.push(new Particle());
 
-function animate() {
+function animateParticles() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   particles.forEach(p => { p.update(); p.draw(); });
-  requestAnimationFrame(animate);
+  requestAnimationFrame(animateParticles);
 }
-animate();
+animateParticles();
 
-// Deletion counter animation
+// ============================================================
+// DELETION COUNTER
+// ============================================================
 const counterEl = document.getElementById('counterNum');
 const counterWrap = document.getElementById('counter');
 let count = 6999847291;
@@ -579,18 +733,184 @@ setInterval(() => {
   counterEl.textContent = count.toLocaleString();
 }, 2000);
 
-// Show counter after scroll
-window.addEventListener('scroll', () => {
-  if (window.scrollY > 200) counterWrap.classList.add('visible');
+// ============================================================
+// MASTER SCROLL HANDLER
+// ============================================================
+const heroTitle = document.getElementById('heroTitle');
+const heroContent = document.querySelector('.hero-content');
+const heroSection = document.querySelector('.hero');
+
+function onScroll() {
+  const scrollY = window.scrollY;
+  const vh = window.innerHeight;
+
+  // Show/hide deletion counter
+  if (scrollY > 200) counterWrap.classList.add('visible');
   else counterWrap.classList.remove('visible');
+
+  // Calculate scroll ratio for particle system (0 at top, 1 at 1 viewport scroll)
+  scrollRatio = Math.min(scrollY / vh, 1);
+
+  // ----------------------------------------------------------
+  // 1) HERO SCALE: starts at 1, shrinks to 0.6 over 1 viewport
+  // ----------------------------------------------------------
+  const heroScale = Math.max(1 - scrollRatio * 0.4, 0.6);
+  heroContent.style.transform = 'scale(' + heroScale + ')';
+
+  // ----------------------------------------------------------
+  // 2) STRIKETHROUGH: animates left-to-right as you scroll
+  //    Uses a gradient background on a pseudo approach via
+  //    inline style on the h1. The strike progresses 0% -> 100%
+  //    over the first 60% of viewport scroll.
+  // ----------------------------------------------------------
+  const strikeProgress = Math.min(scrollRatio / 0.6, 1) * 100;
+  heroTitle.style.setProperty('--strike-progress', strikeProgress + '%');
+
+  // We use a CSS trick: background-image as the line-through color
+  // by layering a gradient. But simpler approach: use a real
+  // text-decoration with a clip via a wrapper element.
+  // Instead, we'll animate the decoration directly with JS:
+  if (strikeProgress > 5) {
+    heroTitle.style.textDecorationColor = 'var(--orange)';
+    // Create partial strikethrough effect via background gradient
+    heroTitle.style.backgroundImage =
+      'linear-gradient(90deg, var(--orange) ' + strikeProgress + '%, transparent ' + strikeProgress + '%)';
+    heroTitle.style.backgroundSize = '100% 4px';
+    heroTitle.style.backgroundRepeat = 'no-repeat';
+    heroTitle.style.backgroundPosition = 'left center';
+  } else {
+    heroTitle.style.textDecorationColor = 'transparent';
+    heroTitle.style.backgroundImage = 'none';
+  }
+  // Keep original text-decoration off since we're drawing our own line
+  heroTitle.style.textDecoration = 'none';
+}
+
+window.addEventListener('scroll', onScroll, { passive: true });
+
+// ============================================================
+// 3) SCROLL-LINKED LETTER-SPACING COLLAPSE
+// ============================================================
+const collapseTargets = document.querySelectorAll('.collapse-text');
+const collapseObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    const rect = el.getBoundingClientRect();
+    const viewH = window.innerHeight;
+
+    // Animate from wide (0.3em) to normal over the element's scroll
+    function updateSpacing() {
+      const r = el.getBoundingClientRect();
+      const progress = Math.max(0, Math.min(1, (viewH - r.top) / (viewH * 0.6)));
+      const spacing = 0.3 * (1 - progress);
+      el.style.letterSpacing = spacing + 'em';
+      if (progress < 1) {
+        requestAnimationFrame(updateSpacing);
+      }
+    }
+    updateSpacing();
+
+    // Keep updating on scroll while visible
+    function onScrollSpacing() {
+      const r = el.getBoundingClientRect();
+      if (r.top > viewH || r.bottom < 0) {
+        window.removeEventListener('scroll', onScrollSpacing);
+        return;
+      }
+      const progress = Math.max(0, Math.min(1, (viewH - r.top) / (viewH * 0.6)));
+      const spacing = 0.3 * (1 - progress);
+      el.style.letterSpacing = spacing + 'em';
+    }
+    window.addEventListener('scroll', onScrollSpacing, { passive: true });
+  });
+}, { threshold: 0.05 });
+
+collapseTargets.forEach(el => {
+  el.style.letterSpacing = '0.3em';
+  collapseObserver.observe(el);
 });
 
-// Scroll reveal
+// ============================================================
+// 4) PROOF NUMBERS: COUNT DOWN TO 0, THEN SNAP BACK UP
+// ============================================================
+const proofWall = document.getElementById('proofWall');
+const proofNumbers = proofWall.querySelectorAll('.number[data-target]');
+let proofAnimated = false;
+
+const proofObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting && !proofAnimated) {
+      proofAnimated = true;
+      proofNumbers.forEach(numEl => {
+        const target = parseInt(numEl.getAttribute('data-target'));
+        const suffix = numEl.getAttribute('data-suffix');
+        countDown(numEl, target, suffix);
+      });
+    }
+  });
+}, { threshold: 0.3 });
+
+proofObserver.observe(proofWall);
+
+function countDown(el, target, suffix) {
+  const duration = 1800; // ms to count down
+  const snapDelay = 400;  // ms pause at zero
+  const snapDuration = 600; // ms to snap back up
+  let startTime = null;
+
+  // Phase 1: count DOWN from target to 0
+  function phaseDown(timestamp) {
+    if (!startTime) startTime = timestamp;
+    const elapsed = timestamp - startTime;
+    const progress = Math.min(elapsed / duration, 1);
+    // Ease out
+    const eased = 1 - Math.pow(1 - progress, 2);
+    const current = Math.round(target * (1 - eased));
+
+    el.innerHTML = current + (suffix ? '<span>' + suffix + '</span>' : '');
+
+    if (progress < 1) {
+      requestAnimationFrame(phaseDown);
+    } else {
+      el.innerHTML = '0' + (suffix ? '<span>' + suffix + '</span>' : '');
+      // Pause, then snap back
+      setTimeout(() => {
+        startTime = null;
+        requestAnimationFrame(phaseUp);
+      }, snapDelay);
+    }
+  }
+
+  // Phase 2: snap back UP from 0 to target
+  function phaseUp(timestamp) {
+    if (!startTime) startTime = timestamp;
+    const elapsed = timestamp - startTime;
+    const progress = Math.min(elapsed / snapDuration, 1);
+    // Ease out bounce
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const current = Math.round(target * eased);
+
+    el.innerHTML = current + (suffix ? '<span>' + suffix + '</span>' : '');
+
+    if (progress < 1) {
+      requestAnimationFrame(phaseUp);
+    } else {
+      el.innerHTML = target + (suffix ? '<span>' + suffix + '</span>' : '');
+    }
+  }
+
+  requestAnimationFrame(phaseDown);
+}
+
+// ============================================================
+// 5) GENERAL SCROLL REVEAL
+// ============================================================
 const reveals = document.querySelectorAll('.reveal');
-const observer = new IntersectionObserver((entries) => {
+const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-}, { threshold: 0.15 });
-reveals.forEach(el => observer.observe(el));
+}, { threshold: 0.1 });
+reveals.forEach(el => revealObserver.observe(el));
 </script>
 </body>
 </html>

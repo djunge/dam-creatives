@@ -18,6 +18,7 @@
   --white: #ffffff;
   --cream: #faf7f2;
   --subtle: #8b92a0;
+  --blend-opacity: 0;
 }
 
 html { scroll-behavior: smooth; }
@@ -59,35 +60,35 @@ nav {
 }
 .nav-cta:hover { opacity: 0.9; }
 
-/* BRIDGE LINE — persistent orange line */
-.bridge-line {
-  position: fixed; left: 0; right: 0; top: 50%;
-  height: 3px; background: var(--orange);
-  z-index: 50; pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.6s;
-}
-.bridge-line.visible { opacity: 0.15; }
-
-/* HERO — SPLIT SCREEN */
+/* ============================================================
+   HERO — SPLIT SCREEN WITH PARALLAX
+   ============================================================ */
 .hero {
-  min-height: 100vh; display: flex;
+  min-height: 100vh;
+  display: flex;
   position: relative;
+  overflow: hidden;
 }
 .hero-left, .hero-right {
-  flex: 1; display: flex;
-  align-items: center; justify-content: center;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   padding: 120px 60px 80px;
+  will-change: transform;
+  position: relative;
 }
 .hero-left {
   background: var(--compliance);
-  position: relative;
 }
-.hero-left::before {
+/* Orange divider line between halves */
+.hero-left::after {
   content: '';
-  position: absolute; top: 0; right: 0; bottom: 0;
-  width: 1px;
+  position: absolute;
+  top: 0; right: 0; bottom: 0;
+  width: 2px;
   background: var(--orange);
+  z-index: 5;
 }
 .hero-right {
   background: var(--security);
@@ -95,6 +96,8 @@ nav {
 }
 .hero-text {
   max-width: 400px;
+  position: relative;
+  z-index: 2;
 }
 .hero-text .context {
   font-family: 'Montserrat', sans-serif;
@@ -106,7 +109,7 @@ nav {
 .hero-right .context { color: #607090; }
 .hero-text h2 {
   font-family: 'Play', sans-serif;
-  font-size: 32px; font-weight: 700;
+  font-size: 34px; font-weight: 700;
   line-height: 1.3; margin-bottom: 20px;
 }
 .hero-left h2 { color: var(--navy); }
@@ -115,38 +118,61 @@ nav {
   font-size: 16px; line-height: 1.7; opacity: 0.75;
 }
 
-/* BRIDGE CONNECTOR — orange band between hero halves */
+/* BRIDGE CONNECTOR — orange circle between halves */
 .hero-bridge {
   position: absolute; top: 50%; left: 50%;
   transform: translate(-50%, -50%);
   z-index: 10;
   background: var(--orange);
-  width: 64px; height: 64px;
+  width: 68px; height: 68px;
   border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
   box-shadow: 0 4px 30px rgba(255,110,0,0.4);
 }
 .hero-bridge svg { width: 24px; height: 24px; }
 
-/* TAGLINE STRIP */
+/* Split-scroll color bleed overlay */
+.hero-bleed-left, .hero-bleed-right {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 120px;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  transition: opacity 0.1s;
+}
+.hero-bleed-left {
+  right: 0;
+  background: linear-gradient(to left, rgba(13,27,42,0.12), transparent);
+}
+.hero-bleed-right {
+  left: 0;
+  background: linear-gradient(to right, rgba(248,245,240,0.12), transparent);
+}
+
+/* ============================================================
+   TAGLINE STRIP
+   ============================================================ */
 .tagline-strip {
   background: var(--white);
   text-align: center;
-  padding: 80px 48px;
+  padding: 100px 48px;
   border-bottom: 1px solid rgba(26,39,68,0.06);
+  position: relative;
+  overflow: hidden;
 }
 .tagline-strip h1 {
   font-family: 'Play', sans-serif;
-  font-size: 48px; font-weight: 700;
+  font-size: 52px; font-weight: 700;
   line-height: 1.15; letter-spacing: -1px;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
   color: var(--navy);
 }
 .tagline-strip .descriptor {
   font-size: 18px; color: var(--subtle);
-  max-width: 600px; margin: 0 auto 36px;
+  max-width: 600px; margin: 0 auto 40px;
 }
-.tagline-strip .dual-cta { display: flex; gap: 16px; justify-content: center; }
+.tagline-strip .dual-cta { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
 .btn-primary {
   display: inline-block;
   background: var(--orange); color: var(--white);
@@ -166,11 +192,56 @@ nav {
   text-decoration: none; font-weight: 700;
   font-family: 'Montserrat', sans-serif;
   font-size: 14px; border: 2px solid rgba(26,39,68,0.15);
-  transition: border-color 0.2s;
+  transition: border-color 0.2s, color 0.2s;
 }
 .btn-secondary:hover { border-color: var(--orange); color: var(--orange); }
 
-/* SECTIONS */
+/* BRIDGE LINE — animated width */
+.bridge-line-container {
+  position: relative;
+  height: 3px;
+  background: rgba(26,39,68,0.06);
+  overflow: hidden;
+}
+.bridge-line-fill {
+  position: absolute;
+  top: 0; left: 0; bottom: 0;
+  width: 0%;
+  background: var(--orange);
+  transition: width 0.05s linear;
+}
+
+/* ============================================================
+   DIAGONAL SECTION DIVIDERS
+   ============================================================ */
+.divider-compliance {
+  height: 80px;
+  background: var(--cream);
+  clip-path: polygon(0 0, 100% 40px, 100% 100%, 0 100%);
+  margin-top: -1px;
+}
+.divider-security {
+  height: 80px;
+  background: var(--navy);
+  clip-path: polygon(0 40px, 100% 0, 100% 100%, 0 100%);
+  margin-top: -1px;
+}
+.divider-to-white {
+  height: 80px;
+  background: var(--white);
+  clip-path: polygon(0 0, 100% 40px, 100% 100%, 0 100%);
+  margin-top: -1px;
+}
+.divider-from-navy {
+  height: 80px;
+  background: var(--white);
+  clip-path: polygon(0 40px, 100% 0, 100% 100%, 0 100%);
+  margin-top: -1px;
+}
+
+/* ============================================================
+   SECTIONS
+   ============================================================ */
 section { padding: 100px 48px; max-width: 1200px; margin: 0 auto; }
 .section-label {
   font-family: 'Montserrat', sans-serif;
@@ -180,7 +251,7 @@ section { padding: 100px 48px; max-width: 1200px; margin: 0 auto; }
 }
 .section-title {
   font-family: 'Play', sans-serif;
-  font-size: 38px; font-weight: 700;
+  font-size: 40px; font-weight: 700;
   line-height: 1.2; margin-bottom: 20px;
   max-width: 600px;
 }
@@ -189,16 +260,36 @@ section { padding: 100px 48px; max-width: 1200px; margin: 0 auto; }
   max-width: 560px; margin-bottom: 56px;
 }
 
-/* TWO-COLUMN FEATURE CARDS */
+/* ============================================================
+   FEATURE CARDS — slide from sides + hover tilt
+   ============================================================ */
 .feature-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 0;
 }
 .feature-card {
-  padding: 48px 40px;
+  padding: 52px 44px;
   border: 1px solid rgba(26,39,68,0.06);
   position: relative;
+  /* Slide-in animation setup */
+  opacity: 0;
+  transition: opacity 0.7s ease, transform 0.7s ease;
+  /* 3D tilt support */
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+/* Compliance cards (left column) slide from left */
+.feature-card:nth-child(odd) {
+  transform: translateX(-60px);
+}
+/* Security cards (right column) slide from right */
+.feature-card:nth-child(even) {
+  transform: translateX(60px);
+}
+.feature-card.visible {
+  opacity: 1;
+  transform: translateX(0);
 }
 .feature-card::before {
   content: '';
@@ -221,10 +312,12 @@ section { padding: 100px 48px; max-width: 1200px; margin: 0 auto; }
 }
 .feature-card p { font-size: 15px; color: #666; line-height: 1.7; }
 
-/* METHOD STEPS */
+/* ============================================================
+   METHOD STEPS
+   ============================================================ */
 .method-strip {
   background: var(--navy);
-  padding: 80px 48px;
+  padding: 100px 48px;
   color: var(--white);
 }
 .method-inner { max-width: 1200px; margin: 0 auto; }
@@ -234,7 +327,7 @@ section { padding: 100px 48px; max-width: 1200px; margin: 0 auto; }
 .method-header .section-label { color: var(--orange); }
 .method-header h2 {
   font-family: 'Play', sans-serif;
-  font-size: 36px; font-weight: 700;
+  font-size: 38px; font-weight: 700;
   color: var(--white);
 }
 .method-steps {
@@ -266,7 +359,9 @@ section { padding: 100px 48px; max-width: 1200px; margin: 0 auto; }
 }
 .method-step p { font-size: 14px; color: #8b92a0; line-height: 1.7; max-width: 300px; margin: 0 auto; }
 
-/* PROOF SECTION */
+/* ============================================================
+   PROOF SECTION
+   ============================================================ */
 .proof-grid {
   display: grid; grid-template-columns: repeat(4,1fr);
   gap: 32px;
@@ -274,20 +369,27 @@ section { padding: 100px 48px; max-width: 1200px; margin: 0 auto; }
 .proof-card {
   background: var(--cream);
   border-radius: 12px;
-  padding: 40px 32px;
+  padding: 44px 32px;
   text-align: center;
-  transition: transform 0.3s;
+  transition: transform 0.3s, box-shadow 0.3s;
+  /* Tilt support */
+  transform-style: preserve-3d;
 }
-.proof-card:hover { transform: translateY(-4px); }
+.proof-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(26,39,68,0.08);
+}
 .proof-card .number {
   font-family: 'Play', sans-serif;
-  font-size: 40px; font-weight: 700;
+  font-size: 42px; font-weight: 700;
   color: var(--navy); margin-bottom: 8px;
 }
 .proof-card .number span { color: var(--orange); }
 .proof-card .desc { font-size: 14px; color: var(--subtle); }
 
-/* VERTICAL TABS */
+/* ============================================================
+   VERTICAL TABS
+   ============================================================ */
 .verticals-section { background: var(--cream); padding: 100px 48px; }
 .verticals-inner { max-width: 1200px; margin: 0 auto; }
 .vertical-tabs {
@@ -318,6 +420,12 @@ section { padding: 100px 48px; max-width: 1200px; margin: 0 auto; }
   border-radius: 12px;
   padding: 40px;
   border: 1px solid rgba(26,39,68,0.06);
+  /* Tilt support */
+  transform-style: preserve-3d;
+  transition: transform 0.15s ease, box-shadow 0.3s;
+}
+.vertical-card:hover {
+  box-shadow: 0 12px 40px rgba(26,39,68,0.08);
 }
 .vertical-card h4 {
   font-family: 'Play', sans-serif;
@@ -333,7 +441,9 @@ section { padding: 100px 48px; max-width: 1200px; margin: 0 auto; }
   font-weight: 700; letter-spacing: 0.5px;
 }
 
-/* MICROSOFT SECTION */
+/* ============================================================
+   MICROSOFT SECTION
+   ============================================================ */
 .microsoft-section {
   background: var(--navy); padding: 100px 48px;
   text-align: center; color: var(--white);
@@ -342,7 +452,7 @@ section { padding: 100px 48px; max-width: 1200px; margin: 0 auto; }
 .microsoft-inner .section-label { color: var(--orange); }
 .microsoft-inner h2 {
   font-family: 'Play', sans-serif;
-  font-size: 36px; font-weight: 700;
+  font-size: 38px; font-weight: 700;
   margin-bottom: 20px; color: var(--white);
 }
 .microsoft-inner p { font-size: 17px; color: #8b92a0; margin-bottom: 40px; line-height: 1.7; }
@@ -357,25 +467,70 @@ section { padding: 100px 48px; max-width: 1200px; margin: 0 auto; }
   font-family: 'Montserrat', sans-serif;
   font-size: 13px; font-weight: 600;
   color: var(--white); letter-spacing: 0.3px;
+  transition: border-color 0.3s, background 0.3s;
+}
+.ms-badge:hover {
+  border-color: var(--orange);
+  background: rgba(255,110,0,0.08);
 }
 
-/* CTA SECTION */
+/* ============================================================
+   VIDEOS
+   ============================================================ */
+.dm-videos { padding: 80px 48px; max-width: 1200px; margin: 0 auto; }
+.dm-videos .vid-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px; text-transform: uppercase;
+  letter-spacing: 3px; color: #ff6e00;
+  margin-bottom: 16px; font-weight: 600;
+}
+.dm-videos h2 {
+  font-family: 'Play', sans-serif;
+  font-size: 32px; font-weight: 700;
+  margin-bottom: 8px; letter-spacing: -1px;
+}
+.dm-videos .vid-sub { font-size: 16px; color: #888; margin-bottom: 40px; }
+.vid-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.vid-card {
+  border-radius: 12px; overflow: hidden;
+  border: 1px solid rgba(128,128,128,0.15);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.vid-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+}
+.vid-card .vid-wrap {
+  position: relative; padding-bottom: 56.25%;
+  height: 0; overflow: hidden;
+}
+.vid-card .vid-wrap iframe {
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 100%; border: none;
+}
+.vid-card .vid-title { padding: 14px 18px; font-size: 14px; font-weight: 600; }
+
+/* ============================================================
+   CTA SECTION
+   ============================================================ */
 .final-cta {
   text-align: center; padding: 120px 48px;
   background: var(--white);
 }
 .final-cta h2 {
   font-family: 'Play', sans-serif;
-  font-size: 42px; font-weight: 700;
-  letter-spacing: -0.5px; margin-bottom: 16px;
+  font-size: 44px; font-weight: 700;
+  letter-spacing: -0.5px; margin-bottom: 18px;
   color: var(--navy);
 }
 .final-cta p {
   font-size: 17px; color: var(--subtle);
-  margin-bottom: 36px; max-width: 500px; margin-left: auto; margin-right: auto;
+  margin-bottom: 40px; max-width: 500px; margin-left: auto; margin-right: auto;
 }
 
-/* FOOTER */
+/* ============================================================
+   FOOTER
+   ============================================================ */
 footer {
   background: var(--security);
   padding: 48px;
@@ -386,12 +541,61 @@ footer a { color: #607090; text-decoration: none; }
 footer a:hover { color: var(--orange); }
 .footer-links { display: flex; gap: 24px; }
 
-/* REVEAL */
+/* ============================================================
+   REVEAL
+   ============================================================ */
 .reveal {
   opacity: 0; transform: translateY(30px);
   transition: opacity 0.8s, transform 0.8s;
 }
 .reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1024px) {
+  .method-steps { grid-template-columns: 1fr; gap: 40px; }
+  .method-steps::before { display: none; }
+  .proof-grid { grid-template-columns: repeat(2, 1fr); }
+  .feature-grid { grid-template-columns: 1fr; }
+  .feature-card:nth-child(odd),
+  .feature-card:nth-child(even) {
+    transform: translateY(30px);
+  }
+  .feature-card.visible { transform: translateY(0); }
+}
+@media (max-width: 768px) {
+  .hero { flex-direction: column; }
+  .hero-left, .hero-right { padding: 100px 32px 60px; }
+  .hero-left::after { display: none; }
+  .hero-bridge {
+    top: auto; bottom: -34px; left: 50%;
+    transform: translateX(-50%);
+  }
+  .hero-right { padding-top: 60px; }
+  nav { padding: 14px 24px; }
+  .nav-links { gap: 16px; }
+  .nav-links a { font-size: 11px; }
+  .tagline-strip { padding: 80px 24px; }
+  .tagline-strip h1 { font-size: 36px; }
+  section { padding: 80px 24px; }
+  .section-title { font-size: 32px; }
+  .proof-grid { grid-template-columns: 1fr; }
+  .vertical-content { grid-template-columns: 1fr; }
+  .vid-grid { grid-template-columns: 1fr; }
+  .dm-videos { padding: 60px 24px; }
+  .method-strip { padding: 80px 24px; }
+  .microsoft-section { padding: 80px 24px; }
+  .final-cta { padding: 80px 24px; }
+  .final-cta h2 { font-size: 32px; }
+  footer { flex-direction: column; gap: 16px; text-align: center; padding: 32px 24px; }
+  .divider-compliance, .divider-security, .divider-to-white, .divider-from-navy { height: 40px; }
+}
+@media (max-width: 480px) {
+  .nav-links { display: none; }
+  .hero-text h2 { font-size: 26px; }
+  .tagline-strip h1 { font-size: 28px; }
+}
 </style>
 </head>
 <body>
@@ -408,16 +612,18 @@ footer a:hover { color: var(--orange); }
   </ul>
 </nav>
 
-<!-- HERO — SPLIT -->
-<div class="hero">
-  <div class="hero-left">
+<!-- HERO — SPLIT WITH PARALLAX -->
+<div class="hero" id="heroSplit">
+  <div class="hero-left" id="heroLeft">
+    <div class="hero-bleed-left" id="bleedLeft"></div>
     <div class="hero-text">
       <div class="context">Compliance</div>
       <h2>We came from the world of compliance, where deletion was a legal requirement.</h2>
       <p>GDPR since May 2018. 200+ organizations. 350,000 data owners verifying every deletion.</p>
     </div>
   </div>
-  <div class="hero-right">
+  <div class="hero-right" id="heroRight">
+    <div class="hero-bleed-right" id="bleedRight"></div>
     <div class="hero-text">
       <div class="context">AI Security</div>
       <h2>We moved into the world of AI, where deletion is a security requirement.</h2>
@@ -430,7 +636,7 @@ footer a:hover { color: var(--orange); }
 </div>
 
 <!-- TAGLINE STRIP -->
-<div class="tagline-strip reveal">
+<div class="tagline-strip reveal" id="taglineStrip">
   <h1>You can't breach data that isn't there.</h1>
   <p class="descriptor">AI Data Security and Privacy Compliance through Verified Deletion.</p>
   <div class="dual-cta">
@@ -439,47 +645,58 @@ footer a:hover { color: var(--orange); }
   </div>
 </div>
 
+<!-- BRIDGE LINE — animated width -->
+<div class="bridge-line-container" id="bridgeLine">
+  <div class="bridge-line-fill" id="bridgeLineFill"></div>
+</div>
+
+<!-- DIAGONAL DIVIDER: white -> cream -->
+<div class="divider-compliance"></div>
+
 <!-- TWO-LENS FEATURES -->
-<section id="platform" class="reveal">
+<section id="platform" class="reveal" style="background: transparent;">
   <div class="section-label">Platform</div>
   <div class="section-title">Same product. Two entry points.</div>
   <div class="section-body">Whether you're a DPO enforcing GDPR or a CISO reducing AI exposure — the answer is the same.</div>
 </section>
 
-<div style="max-width:1200px;margin:0 auto;padding:0 48px 80px;" class="reveal">
-  <div class="feature-grid">
-    <div class="feature-card">
+<div style="max-width:1200px;margin:0 auto;padding:0 48px 80px;">
+  <div class="feature-grid" id="featureGrid">
+    <div class="feature-card" data-side="left">
       <div class="lens lens-compliance">Compliance lens</div>
       <h4>Identify personal data for GDPR Article 5</h4>
       <p>Scan email, SharePoint, OneDrive, and file shares for personal data with no documented legitimate interest. 28-language classification.</p>
     </div>
-    <div class="feature-card">
+    <div class="feature-card" data-side="right">
       <div class="lens lens-security">Security lens</div>
       <h4>Map personal data before Copilot exposes it</h4>
       <p>Find what AI is about to surface across your Microsoft 365 environment. Reduce the blast radius before the breach happens.</p>
     </div>
-    <div class="feature-card">
+    <div class="feature-card" data-side="left">
       <div class="lens lens-compliance">Compliance lens</div>
       <h4>Data subject access requests in 72 hours</h4>
       <p>The Data Subject Manager gives DPOs a comprehensive overview of all data subjects and identifies which have privacy data at risk.</p>
     </div>
-    <div class="feature-card">
+    <div class="feature-card" data-side="right">
       <div class="lens lens-security">Security lens</div>
       <h4>Know what was breached — fast</h4>
       <p>When compromised data surfaces, scan the full environment to determine scope and meet legal notification timelines.</p>
     </div>
-    <div class="feature-card">
+    <div class="feature-card" data-side="left">
       <div class="lens lens-compliance">Compliance lens</div>
       <h4>Delete data past its retention period</h4>
       <p>The Minimization Manager ensures every deletion is verified by the data owner and produces audit-ready reporting.</p>
     </div>
-    <div class="feature-card">
+    <div class="feature-card" data-side="right">
       <div class="lens lens-security">Security lens</div>
       <h4>Shrink the attack surface permanently</h4>
       <p>Verified deletion removes the data AI shouldn't find. Not quarantined. Not archived. Gone. The only data that can't leak.</p>
     </div>
   </div>
 </div>
+
+<!-- DIAGONAL DIVIDER: white -> navy -->
+<div class="divider-security"></div>
 
 <!-- METHOD -->
 <div class="method-strip reveal" id="method">
@@ -508,6 +725,9 @@ footer a:hover { color: var(--orange); }
   </div>
 </div>
 
+<!-- DIAGONAL DIVIDER: navy -> white -->
+<div class="divider-from-navy"></div>
+
 <!-- PROOF -->
 <section class="reveal">
   <div class="section-label">Proof</div>
@@ -534,6 +754,9 @@ footer a:hover { color: var(--orange); }
   </div>
 </section>
 
+<!-- DIAGONAL DIVIDER: white -> cream -->
+<div class="divider-compliance"></div>
+
 <!-- VERTICALS -->
 <div class="verticals-section reveal" id="customers">
   <div class="verticals-inner">
@@ -548,12 +771,12 @@ footer a:hover { color: var(--orange); }
       <div class="vertical-tab">NGO</div>
     </div>
     <div class="vertical-content">
-      <div class="vertical-card">
+      <div class="vertical-card" data-tilt>
         <h4>Municipality cleans sensitive citizen data</h4>
         <p>Legacy file shares containing sensitive citizen records — classified, verified with department owners, and deleted with full audit trail.</p>
         <div class="stat">28M documents scanned &middot; 98% verified within 30 days</div>
       </div>
-      <div class="vertical-card">
+      <div class="vertical-card" data-tilt>
         <h4>National agency reduces Copilot exposure</h4>
         <p>Before rolling out Microsoft Copilot, the agency used D&M to identify and remove personal data from shared environments.</p>
         <div class="stat">12,000 mailboxes &middot; 340M documents &middot; Zero disruption</div>
@@ -561,6 +784,9 @@ footer a:hover { color: var(--orange); }
     </div>
   </div>
 </div>
+
+<!-- DIAGONAL DIVIDER: cream -> navy -->
+<div class="divider-security"></div>
 
 <!-- MICROSOFT -->
 <div class="microsoft-section reveal">
@@ -576,34 +802,25 @@ footer a:hover { color: var(--orange); }
   </div>
 </div>
 
-<!-- FINAL CTA -->
+<!-- DIAGONAL DIVIDER: navy -> white -->
+<div class="divider-from-navy"></div>
+
 <!-- VIDEOS FROM DATAANDMORE.COM -->
-<style>
-.dm-videos{padding:80px 48px;max-width:1200px;margin:0 auto}
-.dm-videos .vid-label{font-family:monospace;font-size:11px;text-transform:uppercase;letter-spacing:3px;color:#ff6e00;margin-bottom:16px;font-weight:600}
-.dm-videos h2{font-size:32px;font-weight:700;margin-bottom:8px;letter-spacing:-1px}
-.dm-videos .vid-sub{font-size:16px;color:#888;margin-bottom:40px}
-.vid-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
-.vid-card{border-radius:12px;overflow:hidden;border:1px solid rgba(128,128,128,.15);transition:transform .3s,box-shadow .3s}
-.vid-card:hover{transform:translateY(-3px);box-shadow:0 8px 32px rgba(0,0,0,.08)}
-.vid-card .vid-wrap{position:relative;padding-bottom:56.25%;height:0;overflow:hidden}
-.vid-card .vid-wrap iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none}
-.vid-card .vid-title{padding:14px 18px;font-size:14px;font-weight:600}
-@media(max-width:768px){.vid-grid{grid-template-columns:1fr}}
-</style>
 <div class="dm-videos reveal">
-<div class="vid-label">Platform videos</div>
-<h2>See Data &amp; More in action.</h2>
-<p class="vid-sub">Product walkthroughs from the live platform.</p>
-<div class="vid-grid">
-<div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/de0e24d6-af22-4d7d-a7f3-2b4599de53d7" title="Privacy Platform" allowfullscreen></iframe></div><div class="vid-title">Privacy Platform Overview</div></div>
-<div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/c2493525-7678-47b9-b84d-4bbfd584f713" title="Privacy Monitor Dashboard" allowfullscreen></iframe></div><div class="vid-title">Privacy Monitor Dashboard</div></div>
-<div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/ff601b66-bddb-4582-9603-ce41d296802d" title="Data Minimization Manager" allowfullscreen></iframe></div><div class="vid-title">Data Minimization Manager</div></div>
-<div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/69cec78f-f554-493e-934a-c28700dad133" title="Copilot Privacy Protection" allowfullscreen></iframe></div><div class="vid-title">Copilot Privacy Protection</div></div>
-<div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/ddf232cc-fec3-48c8-94bc-e3fda3dacc6d" title="D&amp;M for Purview" allowfullscreen></iframe></div><div class="vid-title">D&amp;M for Purview</div></div>
-<div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/9f55426a-9c0f-4262-b68a-956096d56344" title="DataSubject Manager" allowfullscreen></iframe></div><div class="vid-title">Data Subject Manager</div></div>
+  <div class="vid-label">Platform videos</div>
+  <h2>See Data &amp; More in action.</h2>
+  <p class="vid-sub">Product walkthroughs from the live platform.</p>
+  <div class="vid-grid">
+    <div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/de0e24d6-af22-4d7d-a7f3-2b4599de53d7" title="Privacy Platform" allowfullscreen></iframe></div><div class="vid-title">Privacy Platform Overview</div></div>
+    <div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/c2493525-7678-47b9-b84d-4bbfd584f713" title="Privacy Monitor Dashboard" allowfullscreen></iframe></div><div class="vid-title">Privacy Monitor Dashboard</div></div>
+    <div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/ff601b66-bddb-4582-9603-ce41d296802d" title="Data Minimization Manager" allowfullscreen></iframe></div><div class="vid-title">Data Minimization Manager</div></div>
+    <div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/69cec78f-f554-493e-934a-c28700dad133" title="Copilot Privacy Protection" allowfullscreen></iframe></div><div class="vid-title">Copilot Privacy Protection</div></div>
+    <div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/ddf232cc-fec3-48c8-94bc-e3fda3dacc6d" title="D&amp;M for Purview" allowfullscreen></iframe></div><div class="vid-title">D&amp;M for Purview</div></div>
+    <div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/9f55426a-9c0f-4262-b68a-956096d56344" title="DataSubject Manager" allowfullscreen></iframe></div><div class="vid-title">Data Subject Manager</div></div>
+  </div>
 </div>
-</div>
+
+<!-- FINAL CTA -->
 <div class="final-cta" id="cta">
   <h2>Compliance became security.<br>We already did the hard part.</h2>
   <p>Get a free privacy &amp; security review. We'll show you what needs to go before AI finds it.</p>
@@ -621,14 +838,134 @@ footer a:hover { color: var(--orange); }
 </footer>
 
 <script>
-// Reveal on scroll
-const reveals = document.querySelectorAll('.reveal');
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-}, { threshold: 0.12 });
-reveals.forEach(el => observer.observe(el));
+// ============================================================
+// 1) PARALLAX SPLIT HERO — left at 0.5x, right at 1.5x
+// ============================================================
+const heroLeft = document.getElementById('heroLeft');
+const heroRight = document.getElementById('heroRight');
+const heroSplit = document.getElementById('heroSplit');
+const bleedLeft = document.getElementById('bleedLeft');
+const bleedRight = document.getElementById('bleedRight');
 
-// Vertical tab interaction
+function updateParallax() {
+  const scrollY = window.scrollY;
+  const heroHeight = heroSplit.offsetHeight;
+  const heroBottom = heroSplit.offsetTop + heroHeight;
+
+  // Only apply parallax while hero is in/near viewport
+  if (scrollY < heroBottom + 200) {
+    // Left side scrolls at 0.5x (moves UP slower, so we push it DOWN)
+    const leftOffset = scrollY * 0.5;
+    // Right side scrolls at 1.5x (moves UP faster, so we push it further UP)
+    const rightOffset = scrollY * -0.5;
+
+    heroLeft.style.transform = 'translateY(' + leftOffset + 'px)';
+    heroRight.style.transform = 'translateY(' + rightOffset + 'px)';
+
+    // Color bleed: increases as you scroll
+    const bleedProgress = Math.min(scrollY / (heroHeight * 0.6), 1);
+    bleedLeft.style.opacity = bleedProgress * 0.7;
+    bleedRight.style.opacity = bleedProgress * 0.7;
+  }
+}
+
+// ============================================================
+// 2) BRIDGE LINE — width animates 0% -> 100% on scroll
+// ============================================================
+const bridgeLineFill = document.getElementById('bridgeLineFill');
+const bridgeLine = document.getElementById('bridgeLine');
+
+function updateBridgeLine() {
+  const rect = bridgeLine.getBoundingClientRect();
+  const vh = window.innerHeight;
+  // Start filling when the line enters the viewport
+  // Complete when it reaches the middle of the viewport
+  const progress = Math.max(0, Math.min(1, (vh - rect.top) / (vh * 0.5)));
+  bridgeLineFill.style.width = (progress * 100) + '%';
+}
+
+// ============================================================
+// 3) FEATURE CARDS — slide from sides with IntersectionObserver
+// ============================================================
+const featureCards = document.querySelectorAll('.feature-card');
+const featureObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      // Stagger the animation slightly
+      const card = entry.target;
+      const index = Array.from(featureCards).indexOf(card);
+      setTimeout(() => {
+        card.classList.add('visible');
+      }, index * 80);
+    }
+  });
+}, { threshold: 0.15 });
+
+featureCards.forEach(card => featureObserver.observe(card));
+
+// ============================================================
+// 4) HOVER TILT on cards — 3D effect based on mouse position
+// ============================================================
+function addTiltEffect(element) {
+  element.addEventListener('mousemove', (e) => {
+    const rect = element.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+
+    // Calculate rotation (max 6 degrees)
+    const rotateX = ((y - centerY) / centerY) * -6;
+    const rotateY = ((x - centerX) / centerX) * 6;
+
+    element.style.transform =
+      'perspective(1000px) rotateX(' + rotateX + 'deg) rotateY(' + rotateY + 'deg) translateZ(4px)';
+  });
+
+  element.addEventListener('mouseleave', () => {
+    element.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0px)';
+  });
+}
+
+// Apply tilt to feature cards (only after they've animated in)
+featureCards.forEach(card => {
+  const obs = new MutationObserver(() => {
+    if (card.classList.contains('visible')) {
+      addTiltEffect(card);
+      obs.disconnect();
+    }
+  });
+  obs.observe(card, { attributes: true, attributeFilter: ['class'] });
+});
+
+// Apply tilt to proof cards and vertical cards
+document.querySelectorAll('.proof-card').forEach(addTiltEffect);
+document.querySelectorAll('.vertical-card[data-tilt]').forEach(addTiltEffect);
+
+// ============================================================
+// 5) COMBINED SCROLL HANDLER
+// ============================================================
+function onScroll() {
+  updateParallax();
+  updateBridgeLine();
+}
+
+window.addEventListener('scroll', onScroll, { passive: true });
+// Initial call
+onScroll();
+
+// ============================================================
+// 6) GENERAL REVEAL ON SCROLL
+// ============================================================
+const reveals = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+reveals.forEach(el => revealObserver.observe(el));
+
+// ============================================================
+// 7) VERTICAL TAB INTERACTION
+// ============================================================
 document.querySelectorAll('.vertical-tab').forEach(tab => {
   tab.addEventListener('click', () => {
     document.querySelectorAll('.vertical-tab').forEach(t => t.classList.remove('active'));

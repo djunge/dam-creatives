@@ -13,9 +13,32 @@
   --cream:#f4f1eb;--warm:#e8e2d8;--orange:#ff6e00;
   --text:#1a1a1a;--muted:#7a7a6c;--white:#ffffff;
   --gold:#c4a56e;
+  --shadow-x:0px;--shadow-y:8px;
 }
 html{scroll-behavior:smooth}
 body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--cream);line-height:1.65;overflow-x:hidden}
+
+/* ========= SVG NOISE TEXTURE OVERLAY ========= */
+.noise-overlay{position:fixed;top:0;left:0;width:100%;height:100%;z-index:9999;pointer-events:none;opacity:0.05}
+
+/* ========= GOLD SHIMMER ANIMATION ========= */
+@keyframes goldShimmer{
+  0%{background-position:-200% center}
+  100%{background-position:200% center}
+}
+.gold-shimmer{
+  background:linear-gradient(120deg, var(--gold) 0%, #e8d9a8 40%, var(--gold) 50%, #f5ecd0 60%, var(--gold) 100%);
+  background-size:200% auto;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+  animation:goldShimmer 6s linear infinite;
+}
+
+/* ========= ORNAMENTAL DIVIDERS ========= */
+.ornament{display:flex;align-items:center;justify-content:center;padding:0 48px;overflow:hidden}
+.ornament svg{display:block;max-width:600px;width:100%;height:24px}
+.ornament-dark svg line,.ornament-dark svg polyline{stroke:var(--sage)}
+.ornament-light svg line,.ornament-light svg polyline{stroke:var(--warm)}
 
 /* NAV */
 nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:18px 48px;background:rgba(244,241,235,0.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--warm)}
@@ -27,10 +50,10 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content
 .nav-cta{background:var(--forest)!important;color:var(--cream)!important;padding:10px 24px;border-radius:6px}
 .nav-cta:hover{background:var(--orange)!important}
 
-/* HERO — full dark forest */
+/* HERO — full dark forest with parallax + fog */
 .hero{min-height:100vh;background:var(--deep);color:var(--cream);display:flex;align-items:center;justify-content:center;text-align:center;padding:120px 48px;position:relative;overflow:hidden}
-.hero::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse at 50% 120%,rgba(61,90,76,.3) 0%,transparent 70%)}
-.hero-content{position:relative;z-index:1;max-width:800px}
+.hero-bg{position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse at 50% 120%,rgba(61,90,76,.3) 0%,transparent 70%);will-change:transform}
+.hero-content{position:relative;z-index:2;max-width:800px}
 .hero-badge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(196,165,110,.3);border-radius:100px;padding:8px 20px;font-size:12px;font-weight:600;color:var(--gold);margin-bottom:32px;letter-spacing:1px;text-transform:uppercase}
 .hero h1{font-family:'DM Serif Display',serif;font-size:56px;line-height:1.1;margin-bottom:24px;letter-spacing:-1px}
 .hero h1 em{font-style:normal;color:var(--orange)}
@@ -40,6 +63,29 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,110,0,.3)}
 .btn-ghost{display:inline-block;color:rgba(244,241,235,.5);padding:15px 40px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px;border:1px solid rgba(244,241,235,.15);margin-left:12px;transition:border-color .2s,color .2s}
 .btn-ghost:hover{border-color:var(--orange);color:var(--orange)}
+
+/* HERO FOG/MIST */
+@keyframes fogDrift{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+.hero-fog{position:absolute;bottom:0;left:-10%;right:-10%;height:180px;z-index:1;
+  background:linear-gradient(90deg,
+    transparent 0%,
+    rgba(244,241,235,0.06) 15%,
+    rgba(244,241,235,0.12) 30%,
+    rgba(244,241,235,0.04) 45%,
+    rgba(244,241,235,0.10) 60%,
+    rgba(244,241,235,0.05) 75%,
+    transparent 100%
+  );
+  background-size:300% 100%;
+  animation:fogDrift 14s ease-in-out infinite;
+  mask-image:linear-gradient(to top,rgba(0,0,0,0.7) 0%,transparent 100%);
+  -webkit-mask-image:linear-gradient(to top,rgba(0,0,0,0.7) 0%,transparent 100%);
+  pointer-events:none;
+}
 
 /* TRUST BAR */
 .trust-bar{background:var(--forest);padding:48px;display:flex;justify-content:center;gap:64px;flex-wrap:wrap}
@@ -54,22 +100,35 @@ section{padding:100px 48px;max-width:1200px;margin:0 auto}
 .section-title{font-family:'DM Serif Display',serif;font-size:40px;line-height:1.2;margin-bottom:20px;max-width:600px}
 .section-body{font-size:17px;color:var(--muted);max-width:540px;margin-bottom:56px;line-height:1.7}
 
-/* PILLARS — 3 column with top border color */
+/* PILLARS — 3 column with dynamic shadow */
 .pillar-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.pillar{background:var(--white);border-radius:12px;padding:40px 32px;border-top:4px solid var(--forest);transition:transform .3s,box-shadow .3s}
-.pillar:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(26,51,40,.08)}
+.pillar{background:var(--white);border-radius:12px;padding:40px 32px;border-top:4px solid var(--forest);transition:transform .3s;
+  box-shadow:var(--shadow-x) var(--shadow-y) 32px rgba(26,51,40,.07);
+}
+.pillar:hover{transform:translateY(-4px)}
 .pillar .pillar-icon{width:48px;height:48px;border-radius:10px;background:rgba(26,51,40,.06);display:flex;align-items:center;justify-content:center;margin-bottom:20px;font-size:20px}
 .pillar h3{font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:12px}
 .pillar p{font-size:14px;color:var(--muted);line-height:1.7}
 
-/* METHODOLOGY — horizontal process */
+/* METHODOLOGY — fortress gate opening */
 .method-section{background:var(--deep);color:var(--cream);padding:100px 48px}
 .method-inner{max-width:1200px;margin:0 auto}
 .method-track{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:56px;position:relative}
 .method-track::before{content:'';position:absolute;top:40px;left:10%;right:10%;height:2px;background:linear-gradient(to right,var(--sage) 0%,var(--orange) 50%,var(--gold) 100%);opacity:.3}
 .method-step{text-align:center;position:relative;padding:0 24px}
-.step-marker{width:80px;height:80px;border-radius:50%;border:2px solid var(--sage);display:flex;align-items:center;justify-content:center;margin:0 auto 24px;font-family:'DM Serif Display',serif;font-size:24px;color:var(--cream);background:var(--deep);position:relative;z-index:1;transition:border-color .3s}
+.step-marker{width:80px;height:80px;border-radius:50%;border:2px solid var(--sage);display:flex;align-items:center;justify-content:center;margin:0 auto 24px;font-family:'DM Serif Display',serif;font-size:24px;color:var(--cream);background:var(--deep);position:relative;z-index:1;transition:border-color .5s,box-shadow .5s}
 .method-step:hover .step-marker{border-color:var(--orange)}
+
+/* Gate opening animation */
+.gate-content{max-height:0;overflow:hidden;opacity:0;transition:max-height 0.8s cubic-bezier(0.34,1.56,0.64,1),opacity 0.6s ease}
+.gate-content.gate-open{max-height:300px;opacity:1}
+.gate-top,.gate-bottom{display:block;width:40px;height:2px;background:var(--gold);margin:0 auto;transition:transform 0.6s cubic-bezier(0.34,1.56,0.64,1),opacity 0.5s ease}
+.gate-top{margin-bottom:4px}
+.gate-bottom{margin-top:4px}
+.gate-open ~ .gate-bottom,.gate-active .gate-top{transform:translateY(-4px);opacity:.4}
+.method-step.gate-active .gate-top{transform:translateY(-6px);opacity:.3}
+.method-step.gate-active .gate-bottom{transform:translateY(6px);opacity:.3}
+
 .method-step h3{font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:12px}
 .method-step p{font-size:14px;color:var(--sage);line-height:1.7;max-width:280px;margin:0 auto}
 
@@ -115,11 +174,50 @@ footer a{color:var(--sage);text-decoration:none}
 footer a:hover{color:var(--orange)}
 .footer-links{display:flex;gap:24px}
 
+/* VIDEOS */
+.dm-videos{padding:80px 48px;max-width:1200px;margin:0 auto}
+.dm-videos .vid-label{font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:3px;color:var(--orange);margin-bottom:16px;font-weight:600}
+.dm-videos h2{font-family:'DM Serif Display',serif;font-size:32px;font-weight:700;margin-bottom:8px;letter-spacing:-1px}
+.dm-videos .vid-sub{font-size:16px;color:var(--muted);margin-bottom:40px}
+.vid-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.vid-card{border-radius:12px;overflow:hidden;border:1px solid var(--warm);transition:transform .3s,box-shadow .3s}
+.vid-card:hover{transform:translateY(-3px);box-shadow:0 8px 32px rgba(0,0,0,.08)}
+.vid-card .vid-wrap{position:relative;padding-bottom:56.25%;height:0;overflow:hidden}
+.vid-card .vid-wrap iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none}
+.vid-card .vid-title{padding:14px 18px;font-size:14px;font-weight:600}
+
+/* REVEAL */
 .reveal{opacity:0;transform:translateY(25px);transition:opacity .7s,transform .7s}
 .reveal.visible{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .pillar-grid,.method-track,.vertical-grid,.founders-grid{grid-template-columns:1fr}
+  .hero h1{font-size:38px}
+  nav{padding:14px 20px}
+  section,.method-section,.hero,.final-cta{padding-left:20px;padding-right:20px}
+  .trust-bar{gap:32px;padding:32px 20px}
+  .method-track::before{display:none}
+}
+@media(max-width:768px){
+  .vid-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .founders-grid{grid-template-columns:repeat(2,1fr)}
+}
 </style>
 </head>
 <body>
+
+<!-- SVG noise texture overlay for stone/paper grain feel -->
+<div class="noise-overlay">
+  <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+    <filter id="noiseFilter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="4" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#noiseFilter)"/>
+  </svg>
+</div>
 
 <nav>
   <div class="nav-logo">Data<span>&</span>More</div>
@@ -133,8 +231,10 @@ footer a:hover{color:var(--orange)}
 </nav>
 
 <section class="hero">
-  <div class="hero-content">
-    <div class="hero-badge">European AI Data Security</div>
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-fog"></div>
+  <div class="hero-content" id="heroContent">
+    <div class="hero-badge"><span class="gold-shimmer">European AI Data Security</span></div>
     <h1>You can't breach data that <em>isn't there.</em></h1>
     <p class="sub">AI Data Security and Privacy Compliance through Verified Deletion. Built in Copenhagen. Trusted across Europe.</p>
     <p class="proof-line">GDPR since 2018 &middot; 200+ organizations &middot; 28 languages</p>
@@ -151,12 +251,25 @@ footer a:hover{color:var(--orange)}
   <div class="trust-item"><div class="num">8<span>yr</span></div><div class="label">Operating history</div></div>
 </div>
 
+<!-- Ornamental divider -->
+<div class="ornament ornament-light" style="padding-top:8px;padding-bottom:8px;background:var(--cream)">
+  <svg viewBox="0 0 600 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <line x1="0" y1="12" x2="250" y2="12" stroke-width="1" opacity="0.3"/>
+    <polyline points="255,6 265,12 255,18" stroke-width="1.2" fill="none" opacity="0.4"/>
+    <polyline points="275,4 285,12 275,20" stroke-width="1.2" fill="none" opacity="0.5"/>
+    <line x1="290" y1="12" x2="310" y2="12" stroke-width="1.5" opacity="0.5"/>
+    <polyline points="325,4 315,12 325,20" stroke-width="1.2" fill="none" opacity="0.5"/>
+    <polyline points="345,6 335,12 345,18" stroke-width="1.2" fill="none" opacity="0.4"/>
+    <line x1="350" y1="12" x2="600" y2="12" stroke-width="1" opacity="0.3"/>
+  </svg>
+</div>
+
 <section id="platform" class="reveal">
   <div class="section-label">Why Data & More</div>
   <div class="section-title">Three pillars of defensible deletion.</div>
   <div class="section-body">In the AI era, the only data that can't leak is data that no longer exists. We've been removing it since GDPR day one.</div>
 
-  <div class="pillar-grid">
+  <div class="pillar-grid" id="pillarGrid">
     <div class="pillar">
       <div class="pillar-icon">&#9737;</div>
       <h3>Deletion is a security control.</h3>
@@ -175,28 +288,64 @@ footer a:hover{color:var(--orange)}
   </div>
 </section>
 
+<!-- Ornamental divider -->
+<div class="ornament ornament-light" style="padding-top:4px;padding-bottom:4px">
+  <svg viewBox="0 0 600 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <line x1="0" y1="12" x2="200" y2="12" stroke-width="1" opacity="0.25"/>
+    <polygon points="220,12 230,6 240,12 230,18" stroke-width="1" fill="none" opacity="0.35"/>
+    <line x1="260" y1="12" x2="280" y2="12" stroke-width="1.5" opacity="0.35"/>
+    <polygon points="300,4 308,12 300,20 292,12" stroke-width="1.2" fill="none" opacity="0.45"/>
+    <line x1="320" y1="12" x2="340" y2="12" stroke-width="1.5" opacity="0.35"/>
+    <polygon points="360,12 370,6 380,12 370,18" stroke-width="1" fill="none" opacity="0.35"/>
+    <line x1="400" y1="12" x2="600" y2="12" stroke-width="1" opacity="0.25"/>
+  </svg>
+</div>
+
 <div class="method-section reveal" id="method">
   <div class="method-inner">
     <div class="section-label" style="color:var(--orange)">The Methodology</div>
     <div class="section-title" style="color:var(--cream)">Classify. Verify. Minimize.</div>
     <div class="method-track">
-      <div class="method-step">
+      <div class="method-step" data-gate>
         <div class="step-marker">1</div>
-        <h3>Classify</h3>
-        <p>Scan email, SharePoint, OneDrive, Teams, and file shares. 28 languages. NLP, RegEx, taxonomies. Find what AI will surface.</p>
+        <span class="gate-top"></span>
+        <div class="gate-content">
+          <h3>Classify</h3>
+          <p>Scan email, SharePoint, OneDrive, Teams, and file shares. 28 languages. NLP, RegEx, taxonomies. Find what AI will surface.</p>
+        </div>
+        <span class="gate-bottom"></span>
       </div>
-      <div class="method-step">
+      <div class="method-step" data-gate>
         <div class="step-marker">2</div>
-        <h3>Verify</h3>
-        <p>The data owner confirms. Not the system. The person who knows whether that contract still matters. Every single time.</p>
+        <span class="gate-top"></span>
+        <div class="gate-content">
+          <h3>Verify</h3>
+          <p>The data owner confirms. Not the system. The person who knows whether that contract still matters. Every single time.</p>
+        </div>
+        <span class="gate-bottom"></span>
       </div>
-      <div class="method-step">
+      <div class="method-step" data-gate>
         <div class="step-marker">3</div>
-        <h3>Minimize</h3>
-        <p>Confirmed data is deleted. Audit-ready reporting proves it. The data is gone. The risk is gone. The loop continues.</p>
+        <span class="gate-top"></span>
+        <div class="gate-content">
+          <h3>Minimize</h3>
+          <p>Confirmed data is deleted. Audit-ready reporting proves it. The data is gone. The risk is gone. The loop continues.</p>
+        </div>
+        <span class="gate-bottom"></span>
       </div>
     </div>
   </div>
+</div>
+
+<!-- Ornamental divider (on dark bg) -->
+<div class="ornament ornament-dark" style="padding-top:0;padding-bottom:0;background:var(--cream)">
+  <svg viewBox="0 0 600 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <line x1="0" y1="12" x2="230" y2="12" stroke-width="1" opacity="0.2"/>
+    <polyline points="245,4 255,12 265,4" stroke-width="1" fill="none" opacity="0.3"/>
+    <line x1="270" y1="12" x2="330" y2="12" stroke-width="1.5" opacity="0.35"/>
+    <polyline points="335,4 345,12 355,4" stroke-width="1" fill="none" opacity="0.3"/>
+    <line x1="370" y1="12" x2="600" y2="12" stroke-width="1" opacity="0.2"/>
+  </svg>
 </div>
 
 <section class="reveal" style="padding-bottom:60px">
@@ -211,6 +360,19 @@ footer a:hover{color:var(--orange)}
     </div>
   </div>
 </section>
+
+<!-- Ornamental divider -->
+<div class="ornament ornament-light" style="padding-top:4px;padding-bottom:4px">
+  <svg viewBox="0 0 600 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <line x1="0" y1="12" x2="220" y2="12" stroke-width="1" opacity="0.2"/>
+    <polyline points="235,8 245,12 235,16" stroke-width="1" fill="none" opacity="0.35"/>
+    <polygon points="260,12 270,6 280,12 270,18" stroke-width="1" fill="none" opacity="0.35"/>
+    <line x1="295" y1="12" x2="305" y2="12" stroke-width="2" opacity="0.4"/>
+    <polygon points="320,12 330,6 340,12 330,18" stroke-width="1" fill="none" opacity="0.35"/>
+    <polyline points="365,8 355,12 365,16" stroke-width="1" fill="none" opacity="0.35"/>
+    <line x1="380" y1="12" x2="600" y2="12" stroke-width="1" opacity="0.2"/>
+  </svg>
+</div>
 
 <section id="verticals" class="reveal">
   <div class="section-label">Lighthouse Verticals</div>
@@ -229,8 +391,18 @@ footer a:hover{color:var(--orange)}
 <div class="quote-section reveal">
   <div class="quote-inner">
     <blockquote>"We came from the world of compliance, where deletion was a legal requirement. We moved into the world of AI, where deletion is a <em>security</em> requirement. Same action. New stakes."</blockquote>
-    <div class="quote-attr">Data & More &middot; Founded 2016 &middot; Copenhagen</div>
+    <div class="quote-attr"><span class="gold-shimmer">Data & More</span> &middot; Founded 2016 &middot; Copenhagen</div>
   </div>
+</div>
+
+<!-- Ornamental divider -->
+<div class="ornament ornament-light" style="padding-top:8px;padding-bottom:8px;background:var(--cream)">
+  <svg viewBox="0 0 600 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <line x1="0" y1="12" x2="250" y2="12" stroke-width="1" opacity="0.25"/>
+    <polyline points="265,6 275,12 265,18" stroke-width="1" fill="none" opacity="0.35"/>
+    <polygon points="290,4 300,12 290,20 280,12" stroke-width="1.2" fill="none" opacity="0.4"/>
+    <line x1="310" y1="12" x2="600" y2="12" stroke-width="1" opacity="0.25"/>
+  </svg>
 </div>
 
 <section id="about" class="founders-section reveal">
@@ -245,19 +417,6 @@ footer a:hover{color:var(--orange)}
 </section>
 
 <!-- VIDEOS FROM DATAANDMORE.COM -->
-<style>
-.dm-videos{padding:80px 48px;max-width:1200px;margin:0 auto}
-.dm-videos .vid-label{font-family:monospace;font-size:11px;text-transform:uppercase;letter-spacing:3px;color:#ff6e00;margin-bottom:16px;font-weight:600}
-.dm-videos h2{font-size:32px;font-weight:700;margin-bottom:8px;letter-spacing:-1px}
-.dm-videos .vid-sub{font-size:16px;color:#888;margin-bottom:40px}
-.vid-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
-.vid-card{border-radius:12px;overflow:hidden;border:1px solid rgba(128,128,128,.15);transition:transform .3s,box-shadow .3s}
-.vid-card:hover{transform:translateY(-3px);box-shadow:0 8px 32px rgba(0,0,0,.08)}
-.vid-card .vid-wrap{position:relative;padding-bottom:56.25%;height:0;overflow:hidden}
-.vid-card .vid-wrap iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none}
-.vid-card .vid-title{padding:14px 18px;font-size:14px;font-weight:600}
-@media(max-width:768px){.vid-grid{grid-template-columns:1fr}}
-</style>
 <div class="dm-videos reveal">
 <div class="vid-label">Platform videos</div>
 <h2>See Data &amp; More in action.</h2>
@@ -271,6 +430,7 @@ footer a:hover{color:var(--orange)}
 <div class="vid-card"><div class="vid-wrap"><iframe src="https://share.synthesia.io/embeds/videos/9f55426a-9c0f-4262-b68a-956096d56344" title="DataSubject Manager" allowfullscreen></iframe></div><div class="vid-title">Data Subject Manager</div></div>
 </div>
 </div>
+
 <div class="final-cta" id="cta">
   <h2>Built in Europe.<br>Trusted for deletion.</h2>
   <p>Get a free privacy & security review. See what needs to go before AI finds it.</p>
@@ -283,9 +443,71 @@ footer a:hover{color:var(--orange)}
 </footer>
 
 <script>
-const reveals=document.querySelectorAll('.reveal');
-const observer=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('visible')})},{threshold:.12});
-reveals.forEach(el=>observer.observe(el));
+(function(){
+  /* ========= SCROLL REVEAL ========= */
+  const reveals = document.querySelectorAll('.reveal');
+  const revealObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(el){
+      if(el.isIntersecting) el.target.classList.add('visible');
+    });
+  },{threshold:0.12});
+  reveals.forEach(function(el){ revealObs.observe(el); });
+
+  /* ========= PARALLAX HERO ========= */
+  var heroBg = document.getElementById('heroBg');
+  var heroContent = document.getElementById('heroContent');
+  var heroSection = document.querySelector('.hero');
+  var ticking = false;
+
+  function onScroll(){
+    if(!ticking){
+      window.requestAnimationFrame(function(){
+        var scrollY = window.pageYOffset;
+        var heroH = heroSection.offsetHeight;
+
+        // Parallax: background moves at 0.3x, content at 1x (default)
+        if(scrollY < heroH + 200){
+          heroBg.style.transform = 'translateY(' + (scrollY * 0.3) + 'px)';
+        }
+
+        // Dynamic pillar shadows based on scroll
+        var progress = Math.min(scrollY / (document.body.scrollHeight - window.innerHeight), 1);
+        var angle = progress * 360;
+        var rad = angle * Math.PI / 180;
+        var sx = Math.round(Math.sin(rad) * 10);
+        var sy = Math.round(Math.cos(rad) * 10 + 4);
+        document.documentElement.style.setProperty('--shadow-x', sx + 'px');
+        document.documentElement.style.setProperty('--shadow-y', sy + 'px');
+
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  /* ========= FORTRESS GATE OPENING ========= */
+  var gateSteps = document.querySelectorAll('[data-gate]');
+  var gateObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        var step = entry.target;
+        var content = step.querySelector('.gate-content');
+        var marker = step.querySelector('.step-marker');
+        // Stagger based on index
+        var index = Array.prototype.indexOf.call(gateSteps, step);
+        setTimeout(function(){
+          content.classList.add('gate-open');
+          step.classList.add('gate-active');
+          marker.style.borderColor = 'var(--gold)';
+          marker.style.boxShadow = '0 0 20px rgba(196,165,110,0.2)';
+        }, index * 250);
+      }
+    });
+  },{threshold:0.25});
+  gateSteps.forEach(function(el){ gateObs.observe(el); });
+
+})();
 </script>
 </body>
 </html>
